@@ -5,7 +5,10 @@
 [ext_resource type="FontFile" uid="uid://cg0sgnllbk1h7" path="res://Art/Fonts/more-sugar.thin.ttf" id="3_mtlf8"]
 [ext_resource type="Texture2D" uid="uid://b2i0l8bva05gv" path="res://Art/UI_Exports/StartMenu/StartButtonNorm.png" id="3_nqnrp"]
 [ext_resource type="Texture2D" uid="uid://cetfsi60k1y6f" path="res://Art/UI_Exports/StartMenu/StartButtonClick.png" id="4_5a7ho"]
+[ext_resource type="Script" uid="uid://c5oc5bcrubsh0" path="res://Scenes/start_text_b.gd" id="5_357se"]
+[ext_resource type="AudioStream" uid="uid://ctu0r5tgy05kg" path="res://Audio/Sound effects/ChinkenPopUISound Pixalbay.mp3" id="6_64bn7"]
 [ext_resource type="Texture2D" uid="uid://cl7her220nsjq" path="res://Art/UI_Exports/StartMenu/ExitButtonNorm.png" id="7_akot6"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="7_hppi5"]
 [ext_resource type="Texture2D" uid="uid://dc6p00sj4tsmq" path="res://Art/UI_Exports/StartMenu/ExitButtonClick.png" id="7_ssogg"]
 [ext_resource type="Texture2D" uid="uid://4iwnttlhpxki" path="res://Art/UI_Exports/StartMenu/ExitButtonHover.png" id="8_akot6"]
 [ext_resource type="Texture2D" uid="uid://ckijv5vshure4" path="res://Art/UI_Exports/popupui/YesButton.png" id="9_rjuq2"]
@@ -51,6 +54,13 @@ layout_mode = 2
 texture_normal = ExtResource("3_nqnrp")
 texture_pressed = ExtResource("4_5a7ho")
 texture_hover = SubResource("CompressedTexture2D_akot6")
+script = ExtResource("5_357se")
+
+[node name="Hover_Audio" type="AudioStreamPlayer" parent="Background/MenuContainer/VBoxContainer/StartTextB" unique_id=1140712843]
+stream = ExtResource("6_64bn7")
+
+[node name="ClickOne" type="AudioStreamPlayer" parent="Background/MenuContainer/VBoxContainer/StartTextB" unique_id=33481373]
+stream = ExtResource("7_hppi5")
 
 [node name="Label" type="Label" parent="Background/MenuContainer/VBoxContainer/StartTextB" unique_id=892780039]
 layout_mode = 1
@@ -94,7 +104,7 @@ theme_override_fonts/font = ExtResource("3_mtlf8")
 theme_override_font_sizes/font_size = 42
 text = "EXIT"
 
-[node name="Button" type="Button" parent="Background" unique_id=346918093]
+[node name="Maggie Button" type="Button" parent="Background" unique_id=346918093]
 anchors_preset = -1
 anchor_right = 0.87900007
 anchor_bottom = 0.869
@@ -104,11 +114,11 @@ offset_right = -2082.6802
 offset_bottom = -818.52
 icon = ExtResource("9_rjuq2")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Background/Button" unique_id=1275015078]
+[node name="Bad Music overlay" type="AudioStreamPlayer" parent="Background/Maggie Button" unique_id=1275015078]
 stream = ExtResource("10_c1457")
 volume_db = 4.561
 
-[node name="Label" type="Label" parent="Background/Button/AudioStreamPlayer" unique_id=315053370]
+[node name="Label" type="Label" parent="Background/Maggie Button/Bad Music overlay" unique_id=315053370]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -130,4 +140,6 @@ visible = false
 position = Vector2(-1, -32)
 
 [connection signal="pressed" from="Background/MenuContainer/VBoxContainer/StartTextB" to="." method="_on_texture_button_pressed"]
+[connection signal="toggled" from="Background/MenuContainer/VBoxContainer/StartTextB" to="." method="_on_start_text_b_toggled"]
 [connection signal="pressed" from="Background/MenuContainer/VBoxContainer/ExitTextB" to="." method="_on_exit_text_b_pressed"]
+[connection signal="toggled" from="Background/Maggie Button" to="." method="_on_button_toggled"]

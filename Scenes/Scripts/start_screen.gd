@@ -3,6 +3,8 @@ extends Node2D
 
 @onready var StartScreenAnim = $StartScreenAnim/AnimationPlayer
 @onready var button =$Background/MenuContainer/VBoxContainer/StartTextB
+@onready var Hover_Audio = $"Background/MenuContainer/VBoxContainer/StartTextB/Hover Audio"
+@onready var ClickOne = $Background/MenuContainer/VBoxContainer/StartTextB/ClickOne
 @export var new_texture: Texture2D
 
 func _ready():
@@ -13,6 +15,7 @@ func _ready():
 func _on_texture_button_pressed():
 	button.texture_normal = new_texture
 	button.texture_hover = new_texture
+	ClickOne.play()
 	$StartScreenAnim.visible = true
 	StartScreenAnim.play("StartChickenWalk")
 	await get_tree().create_timer(1).timeout
@@ -23,3 +26,8 @@ func _on_texture_button_pressed():
 #closes out of game application
 func _on_exit_text_b_pressed() -> void:
 	get_tree().quit()
+
+
+
+func _on_button_mouse_entered() -> void:
+	Hover_Audio.play()

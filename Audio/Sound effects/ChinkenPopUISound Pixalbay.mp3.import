@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ctu0r5tgy05kg"
+path="res://.godot/imported/ChinkenPopUISound Pixalbay.mp3-ae59a51d7fe1f52b7a8ad776add46061.mp3str"
+
+[deps]
+
+source_file="res://Audio/Sound effects/ChinkenPopUISound Pixalbay.mp3"
+dest_files=["res://.godot/imported/ChinkenPopUISound Pixalbay.mp3-ae59a51d7fe1f52b7a8ad776add46061.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
