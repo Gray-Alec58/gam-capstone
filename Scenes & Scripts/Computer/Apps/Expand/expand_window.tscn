@@ -13,6 +13,17 @@
 [ext_resource type="Texture2D" uid="uid://dunphymlh7hb8" path="res://Art/UI_Exports/ExpandApp/UpgradeClick.png" id="10_jcd2h"]
 [ext_resource type="Texture2D" uid="uid://dwwadpmdp8g61" path="res://Art/UI_Exports/ExpandApp/UpgradeHover.png" id="11_eh32u"]
 [ext_resource type="Texture2D" uid="uid://drhpo4a0fogej" path="res://Art/UI_Exports/AppWindowButtons/XButton.png" id="13_mhfx1"]
+[ext_resource type="Texture2D" uid="uid://be4meaxwbbb0e" path="res://Art/UI_Exports/AppWindowButtons/XClick.png" id="14_c7eor"]
+[ext_resource type="Texture2D" uid="uid://dg7doiujpbm64" path="res://Art/UI_Exports/AppWindowButtons/XHover.png" id="15_74mwu"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0vwhf"]
+texture = ExtResource("13_mhfx1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u8d8u"]
+texture = ExtResource("14_c7eor")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wo5cv"]
+texture = ExtResource("15_74mwu")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6a4wy"]
 texture = ExtResource("13_mhfx1")
@@ -159,6 +170,19 @@ theme_override_fonts/font = ExtResource("5_c7eor")
 theme_override_font_sizes/font_size = 36
 text = "Upgrade"
 
+[node name="ExitWindowButton" type="Button" parent="ExpandWindow/NinePatchRect" unique_id=1194854974]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 1450.0
+offset_right = 1500.0
+offset_bottom = 50.0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_0vwhf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_u8d8u")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wo5cv")
+
 [node name="CloseWindowButton" type="Button" parent="ExpandWindow" unique_id=2039932111]
 visible = false
 custom_minimum_size = Vector2(45, 45)
@@ -170,4 +194,5 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_c7eor")
 theme_override_styles/hover = SubResource("StyleBoxTexture_74mwu")
 
 [connection signal="pressed" from="ExpandWindow/NinePatchRect/MarginContainer/VBoxContainer/ButtonContainer/BuildTextB" to="." method="_on_build_text_b_pressed"]
+[connection signal="pressed" from="ExpandWindow/NinePatchRect/ExitWindowButton" to="." method="_on_exit_window_button_pressed"]
 [connection signal="pressed" from="ExpandWindow/CloseWindowButton" to="." method="_on_close_window_button_pressed"]

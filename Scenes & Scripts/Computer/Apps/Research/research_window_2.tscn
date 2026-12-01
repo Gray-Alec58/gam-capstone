@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://pgurlerf3n2t" path="res://Art/UI_Exports/popupui/PopUpBG.png" id="10_vvrgv"]
 [ext_resource type="Texture2D" uid="uid://ckijv5vshure4" path="res://Art/UI_Exports/popupui/YesButton.png" id="11_cmuxi"]
 [ext_resource type="Texture2D" uid="uid://cd0kx1a2kjtpt" path="res://Art/UI_Exports/popupui/NoButton.png" id="12_kyrlr"]
+[ext_resource type="Texture2D" uid="uid://drhpo4a0fogej" path="res://Art/UI_Exports/AppWindowButtons/XButton.png" id="14_nsjeu"]
+[ext_resource type="Texture2D" uid="uid://be4meaxwbbb0e" path="res://Art/UI_Exports/AppWindowButtons/XClick.png" id="15_yopit"]
+[ext_resource type="Texture2D" uid="uid://dg7doiujpbm64" path="res://Art/UI_Exports/AppWindowButtons/XHover.png" id="16_7l8mu"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oux4q"]
 texture = ExtResource("7_7l8mu")
@@ -34,6 +37,15 @@ texture_margin_left = 10.0
 texture_margin_top = 10.0
 texture_margin_right = 10.0
 texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ndgsj"]
+texture = ExtResource("14_nsjeu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n8b2h"]
+texture = ExtResource("15_yopit")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x8qmx"]
+texture = ExtResource("16_7l8mu")
 
 [node name="Research Window 2" type="Control" unique_id=1288550825]
 custom_minimum_size = Vector2(1500, 800)
@@ -361,8 +373,22 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_2050y")
 theme_override_styles/hover = SubResource("StyleBoxTexture_2050y")
 text = "NO"
 
+[node name="ExitWindowButton" type="Button" parent="ResearchWindow2/WindowBackground" unique_id=1571152668]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 1450.0
+offset_right = 1500.0
+offset_bottom = 50.0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ndgsj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_n8b2h")
+theme_override_styles/hover = SubResource("StyleBoxTexture_x8qmx")
+
 [connection signal="pressed" from="ResearchWindow2/WindowBackground/ScreenContainer/LeftResearchContainer/ResearchPointTexB" to="ResearchWindow2" method="_on_research_point_tex_b_pressed"]
 [connection signal="pressed" from="ResearchWindow2/WindowBackground/ScreenContainer/RightReserachContainer/TopAnimalButtonContainer/AnimalButton1" to="ResearchWindow2" method="_on_animal_button_1_pressed"]
 [connection signal="pressed" from="ResearchWindow2/WindowBackground/ScreenContainer/RightReserachContainer/TopAnimalButtonContainer/AnimalButton2" to="ResearchWindow2" method="_on_animal_button_2_pressed"]
 [connection signal="pressed" from="ResearchWindow2/WindowBackground/ScreenContainer/ConfirmUI/MarginContainer/VBoxContainer/HBoxContainer/YesButton" to="ResearchWindow2" method="_on_yes_button_pressed"]
 [connection signal="pressed" from="ResearchWindow2/WindowBackground/ScreenContainer/ConfirmUI/MarginContainer/VBoxContainer/HBoxContainer/NoButton" to="ResearchWindow2" method="_on_no_button_pressed"]
+[connection signal="pressed" from="ResearchWindow2/WindowBackground/ExitWindowButton" to="ResearchWindow2" method="_on_exit_window_button_pressed"]

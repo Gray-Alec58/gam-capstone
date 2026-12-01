@@ -1,7 +1,7 @@
 extends Control
 
 @onready var gold_label: Label = %GoldLabel
-@onready var menu_window: NinePatchRect = %MenuWindow
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -12,10 +12,4 @@ func display_gold() -> void:
 	gold_label.text = "GOLD : " + str(GlobalScript.gold)
 
 func _on_menu_button_pressed() -> void:
-	menu_window.visible = true
-
-func _on_exit_button_pressed() -> void:
-	get_tree().quit()
-
-func _on_close_menu_button_pressed() -> void:
-	menu_window.visible = false
+	%MenuButton.visible = true

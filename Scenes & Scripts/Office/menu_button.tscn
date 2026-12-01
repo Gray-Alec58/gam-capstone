@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://gdjjrabjh4er"]
+
+[ext_resource type="Script" uid="uid://qkcegw05i842" path="res://Scenes & Scripts/Office/menu_button.gd" id="1_1x168"]
+[ext_resource type="Texture2D" uid="uid://y6e5qi1uqo1m" path="res://Art/UI_Exports/ResearchApp/ResearchWindow2/AnimalFactUi.png" id="1_085qg"]
+[ext_resource type="Texture2D" uid="uid://drhpo4a0fogej" path="res://Art/UI_Exports/AppWindowButtons/XButton.png" id="2_1x168"]
+[ext_resource type="Texture2D" uid="uid://be4meaxwbbb0e" path="res://Art/UI_Exports/AppWindowButtons/XClick.png" id="3_bu2kn"]
+[ext_resource type="Texture2D" uid="uid://dg7doiujpbm64" path="res://Art/UI_Exports/AppWindowButtons/XHover.png" id="4_a3jky"]
+[ext_resource type="FontFile" uid="uid://cg0sgnllbk1h7" path="res://Art/Fonts/more-sugar.thin.ttf" id="5_y1ue0"]
+[ext_resource type="Texture2D" uid="uid://cl7her220nsjq" path="res://Art/UI_Exports/StartMenu/ExitButtonNorm.png" id="6_3eimb"]
+[ext_resource type="Texture2D" uid="uid://dc6p00sj4tsmq" path="res://Art/UI_Exports/StartMenu/ExitButtonClick.png" id="7_26p70"]
+[ext_resource type="Texture2D" uid="uid://4iwnttlhpxki" path="res://Art/UI_Exports/StartMenu/ExitButtonHover.png" id="8_sc1hl"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fsbkp"]
+texture = ExtResource("2_1x168")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xnsiu"]
+texture = ExtResource("3_bu2kn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wfmmx"]
+texture = ExtResource("4_a3jky")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2u1sm"]
+texture = ExtResource("6_3eimb")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_35rip"]
+texture = ExtResource("7_26p70")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jsnpv"]
+texture = ExtResource("8_sc1hl")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[node name="MenuButton" type="Control" unique_id=1983202392]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1x168")
+
+[node name="MenuWindow" type="NinePatchRect" parent="." unique_id=1017353505]
+unique_name_in_owner = true
+z_index = 2
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+mouse_filter = 0
+texture = ExtResource("1_085qg")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuWindow" unique_id=813854084]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="CloseMenuButton" type="Button" parent="MenuWindow/MarginContainer" unique_id=1219231042]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_fsbkp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xnsiu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wfmmx")
+
+[node name="ButtonContainer" type="VBoxContainer" parent="MenuWindow/MarginContainer" unique_id=1126981371]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 15
+
+[node name="SettingsButton" type="Button" parent="MenuWindow/MarginContainer/ButtonContainer" unique_id=1702882762]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_y1ue0")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxTexture_2u1sm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_35rip")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jsnpv")
+text = "SETTINGS"
+
+[node name="ExitButton" type="Button" parent="MenuWindow/MarginContainer/ButtonContainer" unique_id=1312843217]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_y1ue0")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxTexture_2u1sm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_35rip")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jsnpv")
+text = "EXIT"
+
+[connection signal="pressed" from="MenuWindow/MarginContainer/CloseMenuButton" to="." method="_on_close_menu_button_pressed"]
+[connection signal="pressed" from="MenuWindow/MarginContainer/ButtonContainer/ExitButton" to="." method="_on_exit_button_pressed"]

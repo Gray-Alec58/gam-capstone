@@ -5,6 +5,10 @@ extends MarginContainer
 @onready var confirm_window: NinePatchRect = %ConfirmUI
 @onready var question_label: Label = %QuestionLabel
 
+func _on_exit_window_button_pressed() -> void:
+	GlobalComputerScript.close_window()
+
+
 func _ready() -> void:
 	#updates rescue window to display available animals if they are unlocked
 	GlobalScript.chicken_unlocked_changed.connect(display_rescue) 
@@ -42,7 +46,3 @@ func _on_buy_button_pressed() -> void:
 	queue_free()
 func _on_no_buy_button_pressed() -> void:
 	confirm_window.visible = false
-
-
-#func _on_close_window_button_pressed() -> void:
-	#%"RescueWindow".visible = false#

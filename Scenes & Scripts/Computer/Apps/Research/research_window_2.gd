@@ -10,6 +10,11 @@ var clicks: int = 0
 @onready var question_label: Label = %QuestionUI
 @onready var animal_fact_label: Label = %AnimalFact
 
+#exit button work
+func _on_exit_window_button_pressed() -> void:
+	GlobalComputerScript.close_window()
+
+
 #variable to adjust needed research points to unlock animal
 #base int big number to prevent accidental unlocking
 var research_points: int = 100

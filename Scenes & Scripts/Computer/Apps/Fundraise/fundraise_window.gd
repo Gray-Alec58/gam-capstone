@@ -1,5 +1,9 @@
 extends MarginContainer
 
+func _on_exit_window_button_pressed() -> void:
+	GlobalComputerScript.close_window()
+
+
 var total_donations: int = 0
 
 # Called when the node enters the scene tree for the first time.
@@ -28,6 +32,3 @@ func start_livestream() -> void:
 	if %ChickenSprite.visible:
 		MoneyNumbers.start_timer()
 		#print("Timer starts in Fundraise")
-
-#func _on_close_window_button_pressed() -> void:
-	#%"FundraiseWindow".visible = false
