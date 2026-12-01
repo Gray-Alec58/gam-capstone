@@ -40,6 +40,7 @@ func _on_buy_button_pressed() -> void:
 	GlobalScript.rescued_chicken()
 	%AnimalAmountLabel.text = str(GlobalScript.total_chickens) + "/4"
 	queue_free()
+	get_tree().change_scene_to_file("uid://dqx3xidf862li")
 func _on_no_buy_button_pressed() -> void:
 	confirm_window.visible = false
 

@@ -212,7 +212,8 @@ visible = false
 position = Vector2(316.75, 358)
 
 [node name="AnimalStatPatch" type="NinePatchRect" parent="Background/SceneContainer" unique_id=652772195]
-visible = false
+unique_name_in_owner = true
+z_index = 1
 custom_minimum_size = Vector2(525, 800)
 layout_mode = 2
 size_flags_horizontal = 8

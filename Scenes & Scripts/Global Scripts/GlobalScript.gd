@@ -94,3 +94,10 @@ var enclosure_chickens = {
 	"SmallEnclosure3": [],
 	"SmallEnclosure4": []
 }
+
+var enclosure_animal_type = {
+	"SmallEnclosure1": "",
+	"SmallEnclosure2": "",
+	"SmallEnclosure3": "",
+	"SmallEnclosure4": ""
+}

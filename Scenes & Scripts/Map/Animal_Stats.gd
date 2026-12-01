@@ -10,6 +10,7 @@ func _ready():
 	update_enclosures()
 	restore_enclosure_chickens()
 	inventory_panel.hide()
+	%AnimalStatPatch.hide()
 
 func update_enclosures():
 	for i in range(1,5):
@@ -36,6 +37,12 @@ var enclosure_chickens = []
 @onready var scene_container = %SceneContainer
 
 func _on_small_enclosure_1_pressed() -> void:
+	var enclosure_id = "SmallEnclosure1"
+	if GlobalScript.enclosure_animal_type[enclosure_id] != "" and GlobalScript.enclosure_animal_type[enclosure_id] != "Chicken":
+		print("This enclosure is chickens only")
+		return
+	open_animal_stats("SmallEnclosure1")
+	GlobalScript.enclosure_animal_type[enclosure_id] = "Chicken"
 	var chicken_id = GlobalScript.selected_chicken_id
 	if chicken_id == -1:
 		open_inventory()
@@ -51,8 +58,14 @@ func _on_small_enclosure_1_pressed() -> void:
 	GlobalScript.selected_chicken_id = -1
 	print(chicken_name, "placed in Plot")
 	update_inventory()
+	
 
 func _on_small_enclosure_2_pressed() -> void:
+	var enclosure_id = "SmallEnclosure2"
+	if GlobalScript.enclosure_animal_type[enclosure_id] != "" and GlobalScript.enclosure_animal_type[enclosure_id] != "Chicken":
+		print("This enclosure is chickens only")
+		return
+	open_animal_stats("SmallEnclosure2")
 	var chicken_id = GlobalScript.selected_chicken_id
 	if chicken_id == -1:
 		open_inventory()
@@ -68,8 +81,14 @@ func _on_small_enclosure_2_pressed() -> void:
 	GlobalScript.selected_chicken_id = -1
 	print(chicken_name, "placed in Plot")
 	update_inventory()
+	
 
 func _on_small_enclosure_3_pressed() -> void:
+	var enclosure_id = "SmallEnclosure3"
+	if GlobalScript.enclosure_animal_type[enclosure_id] != "" and GlobalScript.enclosure_animal_type[enclosure_id] != "Chicken":
+		print("This enclosure is chickens only")
+		return
+	open_animal_stats("SmallEnclosure3")
 	var chicken_id = GlobalScript.selected_chicken_id
 	if chicken_id == -1:
 		open_inventory()
@@ -85,8 +104,14 @@ func _on_small_enclosure_3_pressed() -> void:
 	GlobalScript.selected_chicken_id = -1
 	print(chicken_name, "placed in Plot")
 	update_inventory()
+	
 
 func _on_small_enclosure_4_pressed() -> void:
+	var enclosure_id = "SmallEnclosure4"
+	if GlobalScript.enclosure_animal_type[enclosure_id] != "" and GlobalScript.enclosure_animal_type[enclosure_id] != "Chicken":
+		print("This enclosure is chickens only")
+		return
+	open_animal_stats("SmallEnclosure4")
 	var chicken_id = GlobalScript.selected_chicken_id
 	if chicken_id == -1:
 		open_inventory()
@@ -102,6 +127,7 @@ func _on_small_enclosure_4_pressed() -> void:
 	GlobalScript.selected_chicken_id = -1
 	print(chicken_name, "placed in Plot")
 	update_inventory()
+	
 
 func open_inventory():
 	inventory_panel.show()
@@ -136,3 +162,11 @@ func add_chicken_to_enclosure(enclosure_node: Control, id:int):
 	chicken.setup(enclosure_node, id)
 	enclosure_node.add_child(chicken)
 	chicken.visible = true
+
+
+func open_animal_stats(enclosure_id: String):
+	var chickens = GlobalScript.enclosure_chickens.get(enclosure_id, [])
+	if chickens.size() >0:
+		%AnimalStatPatch.show()
+	else:
+		%AnimalStatPatch.hide()
