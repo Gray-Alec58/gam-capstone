@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://doo18tk7u21ht" path="res://Art/Animals/Chicken/ChickenWalk.png" id="1_2yruo"]
 [ext_resource type="Texture2D" uid="uid://b670ubl8rlws4" path="res://Art/Animals/Chicken/chickenidle.png" id="1_fvqah"]
-[ext_resource type="Script" uid="uid://bh1rks0iietyl" path="res://Scenes & Scripts/Map/enclosure_chicken_sprite.gd" id="2_2yruo"]
+[ext_resource type="Script" uid="uid://bh1rks0iietyl" path="res://Scenes & Scripts/Map/Animal_Stats/enclosure_chicken_sprite.gd" id="2_2yruo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vojq1"]
 atlas = ExtResource("1_fvqah")
