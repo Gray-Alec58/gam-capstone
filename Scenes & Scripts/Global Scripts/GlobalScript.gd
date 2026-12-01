@@ -87,4 +87,17 @@ func rescued_chicken():
 func get_chicken_count():
 	return rescued_chickens.size()
 var chicken_position = {}
-var enclosure_chickens = []
+
+var enclosure_chickens = {
+	"SmallEnclosure1":[],
+	"SmallEnclosure2": [],
+	"SmallEnclosure3": [],
+	"SmallEnclosure4": []
+}
+
+var enclosure_animal_type = {
+	"SmallEnclosure1": "",
+	"SmallEnclosure2": "",
+	"SmallEnclosure3": "",
+	"SmallEnclosure4": ""
+}

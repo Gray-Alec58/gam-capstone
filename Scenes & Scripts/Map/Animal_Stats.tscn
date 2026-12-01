@@ -212,7 +212,8 @@ visible = false
 position = Vector2(316.75, 358)
 
 [node name="AnimalStatPatch" type="NinePatchRect" parent="Background/SceneContainer" unique_id=652772195]
-visible = false
+unique_name_in_owner = true
+z_index = 1
 custom_minimum_size = Vector2(525, 800)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -298,4 +299,6 @@ texture_hover = ExtResource("14_v8slh")
 
 [connection signal="pressed" from="Background/SceneContainer/EnclosureContainer/TopEnclosureContainer/TopRowControl/SmallEnclosure1" to="Background" method="_on_small_enclosure_1_pressed"]
 [connection signal="pressed" from="Background/SceneContainer/EnclosureContainer/TopEnclosureContainer/TopRowControl/SmallEnclosure2" to="Background" method="_on_small_enclosure_2_pressed"]
+[connection signal="pressed" from="Background/SceneContainer/EnclosureContainer/BottomEnclosureContainer/BottomRowControl/SmallEnclosure3" to="Background" method="_on_small_enclosure_3_pressed"]
+[connection signal="pressed" from="Background/SceneContainer/EnclosureContainer/BottomEnclosureContainer/BottomRowControl/SmallEnclosure4" to="Background" method="_on_small_enclosure_4_pressed"]
 [connection signal="pressed" from="Background/SceneContainer/BackTextButton" to="Background" method="_on_back_text_button_pressed"]
