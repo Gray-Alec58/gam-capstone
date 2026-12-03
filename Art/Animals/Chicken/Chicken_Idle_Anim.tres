@@ -42,5 +42,5 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Idle",
-"speed": 6.0
+"speed": 5.5
 }]

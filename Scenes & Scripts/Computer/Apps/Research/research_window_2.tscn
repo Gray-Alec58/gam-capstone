@@ -6,10 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://b0grwcjt1br0b" path="res://Art/Book/ChickenBookFlat.png" id="4_3v8wo"]
 [ext_resource type="Texture2D" uid="uid://dem6os3by7u7q" path="res://Art/Book/ChickenPage2.png" id="5_bioai"]
 [ext_resource type="Texture2D" uid="uid://coe4s04gfxus3" path="res://Art/Book/ChickenPage1.png" id="6_wkolx"]
-[ext_resource type="Texture2D" uid="uid://hbnyaow6hgqh" path="res://Art/UI_Exports/ResearchApp/ResearchWindow2/AnimalButton.png" id="7_7l8mu"]
+[ext_resource type="Texture2D" uid="uid://hjhase4hckgs" path="res://Art/UI_Exports/ResearchApp/ResearchAnimalHover.png" id="7_nsjeu"]
 [ext_resource type="Texture2D" uid="uid://b7wlllgppjcnj" path="res://Art/UI_Exports/ResearchApp/ResearchWindow2/LockIcon.png" id="8_s8s51"]
+[ext_resource type="Texture2D" uid="uid://h0vshu0lev6o" path="res://Art/UI_Exports/ResearchApp/ResearchAnimalClick.png" id="8_yopit"]
 [ext_resource type="Texture2D" uid="uid://mjmsgcdybsyj" path="res://Art/UI_Exports/ResearchApp/ResearchAnimalButton.png" id="9_qip5e"]
-[ext_resource type="SpriteFrames" uid="uid://bhvbmu2ifpoj6" path="res://Art/Animals/Pig/Pig_idle_anim.tres" id="10_3v8wo"]
+[ext_resource type="SpriteFrames" uid="uid://bretrdmr5jdo" path="res://Art/Animals/Chicken/Chicken_Idle_Anim.tres" id="10_nsjeu"]
 [ext_resource type="Texture2D" uid="uid://pgurlerf3n2t" path="res://Art/UI_Exports/popupui/PopUpBG.png" id="10_vvrgv"]
 [ext_resource type="Texture2D" uid="uid://ckijv5vshure4" path="res://Art/UI_Exports/popupui/YesButton.png" id="11_cmuxi"]
 [ext_resource type="Texture2D" uid="uid://cd0kx1a2kjtpt" path="res://Art/UI_Exports/popupui/NoButton.png" id="12_kyrlr"]
@@ -17,12 +18,77 @@
 [ext_resource type="Texture2D" uid="uid://be4meaxwbbb0e" path="res://Art/UI_Exports/AppWindowButtons/XClick.png" id="15_yopit"]
 [ext_resource type="Texture2D" uid="uid://dg7doiujpbm64" path="res://Art/UI_Exports/AppWindowButtons/XHover.png" id="16_7l8mu"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oux4q"]
-texture = ExtResource("7_7l8mu")
-texture_margin_left = 15.0
-texture_margin_top = 15.0
-texture_margin_right = 15.0
-texture_margin_bottom = 15.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s8s51"]
+texture = ExtResource("9_qip5e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qip5e"]
+texture = ExtResource("8_yopit")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yopit"]
+texture = ExtResource("7_nsjeu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7l8mu"]
+texture = ExtResource("9_qip5e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cmuxi"]
+texture = ExtResource("8_yopit")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kyrlr"]
+texture = ExtResource("7_nsjeu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fa2vn"]
+texture = ExtResource("9_qip5e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ifyp5"]
+texture = ExtResource("8_yopit")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_55cb4"]
+texture = ExtResource("7_nsjeu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hvvif"]
+texture = ExtResource("9_qip5e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a7rik"]
+texture = ExtResource("8_yopit")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x4klw"]
+texture = ExtResource("7_nsjeu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x6rlb"]
+texture = ExtResource("9_qip5e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_73vk3"]
+texture = ExtResource("8_yopit")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6wulv"]
+texture = ExtResource("7_nsjeu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iloih"]
+texture = ExtResource("9_qip5e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dp4v1"]
+texture = ExtResource("8_yopit")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ab35"]
+texture = ExtResource("7_nsjeu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b0556"]
+texture = ExtResource("9_qip5e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rydwy"]
+texture = ExtResource("8_yopit")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_767ob"]
+texture = ExtResource("7_nsjeu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cpwy3"]
+texture = ExtResource("9_qip5e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_janrx"]
+texture = ExtResource("8_yopit")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hlgji"]
+texture = ExtResource("7_nsjeu")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_njxpu"]
 texture = ExtResource("11_cmuxi")
@@ -160,11 +226,13 @@ theme_override_constants/separation = 25
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_bioai")
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/hover = SubResource("StyleBoxTexture_oux4q")
+theme_override_styles/normal = SubResource("StyleBoxTexture_s8s51")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qip5e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yopit")
 text = "CHICKEN"
 icon = ExtResource("8_s8s51")
 icon_alignment = 1
@@ -176,9 +244,9 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_bioai")
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/hover = SubResource("StyleBoxTexture_oux4q")
+theme_override_styles/normal = SubResource("StyleBoxTexture_7l8mu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cmuxi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_kyrlr")
 text = "PIG"
 icon = ExtResource("8_s8s51")
 icon_alignment = 1
@@ -189,9 +257,9 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_bioai")
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/hover = SubResource("StyleBoxTexture_oux4q")
+theme_override_styles/normal = SubResource("StyleBoxTexture_fa2vn")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ifyp5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_55cb4")
 icon = ExtResource("8_s8s51")
 icon_alignment = 1
 
@@ -201,9 +269,9 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_bioai")
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/hover = SubResource("StyleBoxTexture_oux4q")
+theme_override_styles/normal = SubResource("StyleBoxTexture_hvvif")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_a7rik")
+theme_override_styles/hover = SubResource("StyleBoxTexture_x4klw")
 icon = ExtResource("8_s8s51")
 icon_alignment = 1
 
@@ -219,9 +287,9 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_bioai")
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/hover = SubResource("StyleBoxTexture_oux4q")
+theme_override_styles/normal = SubResource("StyleBoxTexture_x6rlb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_73vk3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6wulv")
 icon = ExtResource("8_s8s51")
 icon_alignment = 1
 
@@ -231,9 +299,9 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_bioai")
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/hover = SubResource("StyleBoxTexture_oux4q")
+theme_override_styles/normal = SubResource("StyleBoxTexture_iloih")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dp4v1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5ab35")
 icon = ExtResource("8_s8s51")
 icon_alignment = 1
 
@@ -243,9 +311,9 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_bioai")
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/hover = SubResource("StyleBoxTexture_oux4q")
+theme_override_styles/normal = SubResource("StyleBoxTexture_b0556")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rydwy")
+theme_override_styles/hover = SubResource("StyleBoxTexture_767ob")
 icon = ExtResource("8_s8s51")
 icon_alignment = 1
 
@@ -255,9 +323,9 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_bioai")
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_oux4q")
-theme_override_styles/hover = SubResource("StyleBoxTexture_oux4q")
+theme_override_styles/normal = SubResource("StyleBoxTexture_cpwy3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_janrx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hlgji")
 icon = ExtResource("8_s8s51")
 icon_alignment = 1
 
@@ -289,10 +357,8 @@ theme_override_constants/margin_bottom = 15
 unique_name_in_owner = true
 position = Vector2(3.9999998, 5.5)
 scale = Vector2(0.10259825, 0.0927378)
-sprite_frames = ExtResource("10_3v8wo")
-animation = &"Pig(Idle)"
-frame = 2
-frame_progress = 0.6292962
+sprite_frames = ExtResource("10_nsjeu")
+animation = &"Idle"
 centered = false
 
 [node name="AnimalFact" type="Label" parent="ResearchWindow2/WindowBackground/ScreenContainer/RightReserachContainer/AnimalFactbase/AnimalFactContainer" unique_id=589589104]
