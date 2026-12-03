@@ -5,9 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://d33j47wd4tlip" path="res://Art/UI_Exports/FundraiserApp/LivestreamUi.png" id="3_lqgjf"]
 [ext_resource type="FontFile" uid="uid://cg0sgnllbk1h7" path="res://Art/Fonts/more-sugar.thin.ttf" id="4_223xa"]
 [ext_resource type="Texture2D" uid="uid://cm2oyvjklg7bf" path="res://Art/Animals/Pig/PigEatSpritesheet.png" id="5_x0q4g"]
-[ext_resource type="Texture2D" uid="uid://b8p3kl0p2bxnp" path="res://Art/Animals/Pig/PigIdleSpritesheet.png" id="6_nkmtj"]
+[ext_resource type="Texture2D" uid="uid://bpbgly0w3pvt" path="res://Art/Animals/Pig/PigWalk.png" id="6_223xa"]
 [ext_resource type="Script" uid="uid://cagvx8iib8eh1" path="res://Scenes & Scripts/Computer/Apps/Fundraise/pig_sprite.gd" id="7_5dmer"]
-[ext_resource type="Texture2D" uid="uid://b670ubl8rlws4" path="res://Art/Animals/Chicken/chickenidle.png" id="8_b4067"]
+[ext_resource type="Texture2D" uid="uid://doo18tk7u21ht" path="res://Art/Animals/Chicken/ChickenWalk.png" id="8_x0q4g"]
 [ext_resource type="Script" uid="uid://bcjmo6b1x1vao" path="res://Scenes & Scripts/Computer/Apps/Fundraise/chicken_sprite.gd" id="9_7bvi8"]
 [ext_resource type="Texture2D" uid="uid://wtkq5hnftouy" path="res://Art/UI_Exports/FundraiserApp/DonationsUI.png" id="10_yon3o"]
 [ext_resource type="Texture2D" uid="uid://bgesf7ym0e0e0" path="res://Art/UI_Exports/FundraiserApp/ChatUi.png" id="11_lmsrv"]
@@ -51,29 +51,29 @@ region = Rect2(2001, 4002, 2001, 2001)
 atlas = ExtResource("5_x0q4g")
 region = Rect2(4002, 4002, 2001, 2001)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mkcdy"]
-atlas = ExtResource("6_nkmtj")
-region = Rect2(0, 0, 1501, 1501)
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkmtj"]
+atlas = ExtResource("6_223xa")
+region = Rect2(0, 0, 1500, 1500)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vbord"]
-atlas = ExtResource("6_nkmtj")
-region = Rect2(1501, 0, 1501, 1501)
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dmer"]
+atlas = ExtResource("6_223xa")
+region = Rect2(1500, 0, 1500, 1500)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4gqgv"]
-atlas = ExtResource("6_nkmtj")
-region = Rect2(3002, 0, 1501, 1501)
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4067"]
+atlas = ExtResource("6_223xa")
+region = Rect2(3000, 0, 1500, 1500)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_m8ysh"]
-atlas = ExtResource("6_nkmtj")
-region = Rect2(0, 1501, 1501, 1501)
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bvi8"]
+atlas = ExtResource("6_223xa")
+region = Rect2(4500, 0, 1500, 1500)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ordwh"]
-atlas = ExtResource("6_nkmtj")
-region = Rect2(1501, 1501, 1501, 1501)
+[sub_resource type="AtlasTexture" id="AtlasTexture_yon3o"]
+atlas = ExtResource("6_223xa")
+region = Rect2(0, 1500, 1500, 1500)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ynrv6"]
-atlas = ExtResource("6_nkmtj")
-region = Rect2(3002, 1501, 1501, 1501)
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmsrv"]
+atlas = ExtResource("6_223xa")
+region = Rect2(1500, 1500, 1500, 1500)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_tceoj"]
 animations = [{
@@ -111,65 +111,72 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_mkcdy")
+"texture": SubResource("AtlasTexture_nkmtj")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_vbord")
+"texture": SubResource("AtlasTexture_5dmer")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4gqgv")
+"texture": SubResource("AtlasTexture_b4067")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_m8ysh")
+"texture": SubResource("AtlasTexture_7bvi8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ordwh")
+"texture": SubResource("AtlasTexture_yon3o")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ynrv6")
+"texture": SubResource("AtlasTexture_lmsrv")
 }],
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0nwis"]
-atlas = ExtResource("8_b4067")
-region = Rect2(0, 0, 1501, 1501)
+[sub_resource type="AtlasTexture" id="AtlasTexture_tceoj"]
+atlas = ExtResource("8_x0q4g")
+region = Rect2(0, 0, 1500, 1500)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hta31"]
-atlas = ExtResource("8_b4067")
-region = Rect2(1501, 0, 1501, 1501)
+[sub_resource type="AtlasTexture" id="AtlasTexture_02lub"]
+atlas = ExtResource("8_x0q4g")
+region = Rect2(1500, 0, 1500, 1500)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7dk7k"]
-atlas = ExtResource("8_b4067")
-region = Rect2(3002, 0, 1501, 1501)
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4rmm"]
+atlas = ExtResource("8_x0q4g")
+region = Rect2(3000, 0, 1500, 1500)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_m833q"]
-atlas = ExtResource("8_b4067")
-region = Rect2(0, 1501, 1501, 1501)
+[sub_resource type="AtlasTexture" id="AtlasTexture_lskfo"]
+atlas = ExtResource("8_x0q4g")
+region = Rect2(4500, 0, 1500, 1500)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_12ia8"]
-atlas = ExtResource("8_b4067")
-region = Rect2(1501, 1501, 1501, 1501)
+[sub_resource type="AtlasTexture" id="AtlasTexture_lx36a"]
+atlas = ExtResource("8_x0q4g")
+region = Rect2(0, 1500, 1500, 1500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4u8vm"]
+atlas = ExtResource("8_x0q4g")
+region = Rect2(1500, 1500, 1500, 1500)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_02lub"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_0nwis")
+"texture": SubResource("AtlasTexture_tceoj")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hta31")
+"texture": SubResource("AtlasTexture_02lub")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7dk7k")
+"texture": SubResource("AtlasTexture_g4rmm")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_m833q")
+"texture": SubResource("AtlasTexture_lskfo")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_12ia8")
+"texture": SubResource("AtlasTexture_lx36a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4u8vm")
 }],
 "loop": 1,
 "name": &"idle",
