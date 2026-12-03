@@ -63,7 +63,6 @@ func choose_destination():
 			)
 		if global_position.distance_to(new_destination) > 150:
 			destination = new_destination
-			#GlobalScript.chicken_position[chicken_id] = global_position
 			moving = true
 			play("Walk")
 			return
