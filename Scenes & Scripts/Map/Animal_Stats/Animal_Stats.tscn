@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://ocseojrdjuko" path="res://Art/UI_Exports/BuildingScene/BuildTabBG.png" id="12_j0f16"]
 [ext_resource type="Texture2D" uid="uid://cmad28aext0y1" path="res://Art/UI_Exports/Map/BackArrowNorm.png" id="13_q6sja"]
 [ext_resource type="Texture2D" uid="uid://e158mk1dsqjb" path="res://Art/UI_Exports/Map/BackArrowClick.png" id="14_0cd3i"]
+[ext_resource type="Texture2D" uid="uid://pgurlerf3n2t" path="res://Art/UI_Exports/popupui/PopUpBG.png" id="14_djhwl"]
 [ext_resource type="Texture2D" uid="uid://qjlwaujtrhww" path="res://Art/UI_Exports/Map/BackArrowHover.png" id="15_yh68u"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tpboi"]
@@ -297,6 +298,26 @@ size_flags_vertical = 3
 theme_override_constants/h_separation = 3
 theme_override_constants/v_separation = 20
 columns = 3
+
+[node name="ChickenSelectPopup" type="MarginContainer" parent="Background/SceneContainer/AnimalInvPatch/MarginContainer/VBoxContainer" unique_id=682055868]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ChickenSelectBG" type="TextureRect" parent="Background/SceneContainer/AnimalInvPatch/MarginContainer/VBoxContainer/ChickenSelectPopup" unique_id=1857246532]
+custom_minimum_size = Vector2(300, 150)
+layout_mode = 2
+texture = ExtResource("14_djhwl")
+expand_mode = 2
+
+[node name="ChickenSelectText" type="Label" parent="Background/SceneContainer/AnimalInvPatch/MarginContainer/VBoxContainer/ChickenSelectPopup" unique_id=1804690119]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_xocug")
+theme_override_font_sizes/font_size = 35
+text = "Chicken selected: 
+Click on enclosure to place"
+horizontal_alignment = 1
 
 [node name="BackTextButton" type="TextureButton" parent="Background/SceneContainer" unique_id=1868327138]
 layout_mode = 2

@@ -1,5 +1,7 @@
 extends Control
 
+signal chicken_selected(chicken_name: String)
+
 var chicken_id: int
 
 @onready var chicken_button = %ChickenButton
@@ -12,4 +14,6 @@ func setup(id: int):
 
 func _on_pressed():
 	GlobalScript.selected_chicken_id = chicken_id
+	var chicken_name = GlobalScript.rescued_chickens[chicken_id]
+	chicken_selected.emit(chicken_name)
 	print("Selected chicken ID: ",chicken_id)
