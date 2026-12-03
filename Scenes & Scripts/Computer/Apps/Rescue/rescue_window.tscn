@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://d38cxckouklf1" path="res://Art/Animals/Chicken/ChickenUI.png" id="4_eingd"]
 [ext_resource type="FontFile" uid="uid://cg0sgnllbk1h7" path="res://Art/Fonts/more-sugar.thin.ttf" id="5_n5vl2"]
 [ext_resource type="Texture2D" uid="uid://cbba2owlie7gv" path="res://Art/UI_Exports/RescueApp/RescueYesButton.png" id="6_7kst5"]
-[ext_resource type="Texture2D" uid="uid://bhxdgga281bx8" path="res://Art/UI_Exports/RescueApp/RescueNoButton.png" id="7_om37d"]
+[ext_resource type="Texture2D" uid="uid://bqbdtyyb5w8mr" path="res://Art/Animals/Pig/PigUI.png" id="7_eingd"]
 [ext_resource type="Texture2D" uid="uid://pgurlerf3n2t" path="res://Art/UI_Exports/popupui/PopUpBG.png" id="8_fl31h"]
 [ext_resource type="Texture2D" uid="uid://ckijv5vshure4" path="res://Art/UI_Exports/popupui/YesButton.png" id="9_85r5b"]
 [ext_resource type="Texture2D" uid="uid://cd0kx1a2kjtpt" path="res://Art/UI_Exports/popupui/NoButton.png" id="10_ivfha"]
@@ -19,16 +19,6 @@ base_font = ExtResource("5_n5vl2")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yibif"]
 texture = ExtResource("6_7kst5")
-texture_margin_left = 10.0
-texture_margin_top = 10.0
-texture_margin_right = 10.0
-texture_margin_bottom = 10.0
-
-[sub_resource type="FontVariation" id="FontVariation_lhf8x"]
-base_font = ExtResource("5_n5vl2")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mmkjj"]
-texture = ExtResource("7_om37d")
 texture_margin_left = 10.0
 texture_margin_top = 10.0
 texture_margin_right = 10.0
@@ -100,14 +90,14 @@ theme_override_constants/margin_bottom = 20
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="RescueAnimalInfo" type="NinePatchRect" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList" unique_id=861123427]
+[node name="ChickenInfo" type="NinePatchRect" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList" unique_id=861123427]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 texture = ExtResource("3_l5r3x")
 
-[node name="MarginContainer" type="MarginContainer" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo" unique_id=733916645]
+[node name="MarginContainer" type="MarginContainer" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/ChickenInfo" unique_id=733916645]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -119,19 +109,18 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 5
 
-[node name="AnimalPicture" type="Sprite2D" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer" unique_id=690048004]
+[node name="AnimalPicture" type="Sprite2D" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/ChickenInfo/MarginContainer" unique_id=690048004]
 position = Vector2(-2.9999914, 8)
 scale = Vector2(0.09266666, 0.08980336)
 texture = ExtResource("4_eingd")
 centered = false
 
-[node name="AnimalInfoContainer" type="HBoxContainer" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer" unique_id=293788971]
+[node name="AnimalInfoContainer" type="HBoxContainer" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/ChickenInfo/MarginContainer" unique_id=293788971]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-theme_override_constants/separation = 200
 
-[node name="AnimalPriceLabel" type="Label" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer/AnimalInfoContainer" unique_id=1722459719]
+[node name="AnimalPriceLabel" type="Label" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/ChickenInfo/MarginContainer/AnimalInfoContainer" unique_id=1722459719]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -140,7 +129,14 @@ theme_override_font_sizes/font_size = 60
 text = "Chicken"
 paragraph_separator = "/"
 
-[node name="AnimalAmountLabel" type="Label" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer/AnimalInfoContainer" unique_id=1723823543]
+[node name="AdoptButtonContainer" type="HBoxContainer" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/ChickenInfo/MarginContainer" unique_id=1689103213]
+custom_minimum_size = Vector2(150, 75)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_constants/separation = 100
+
+[node name="ChickenAmount" type="Label" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/ChickenInfo/MarginContainer/AdoptButtonContainer" unique_id=1723823543]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -148,14 +144,7 @@ theme_override_fonts/font = ExtResource("5_n5vl2")
 theme_override_font_sizes/font_size = 60
 text = "0/4"
 
-[node name="AdoptButtonContainer" type="HBoxContainer" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer" unique_id=1689103213]
-custom_minimum_size = Vector2(175, 75)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-theme_override_constants/separation = 25
-
-[node name="AnimalInfoLabel" type="Label" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer/AdoptButtonContainer" unique_id=1590908879]
+[node name="AnimalInfoLabel" type="Label" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/ChickenInfo/MarginContainer/AdoptButtonContainer" unique_id=1590908879]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
@@ -165,7 +154,7 @@ theme_override_font_sizes/font_size = 64
 text = "Price: 5g"
 horizontal_alignment = 1
 
-[node name="YesButton" type="Button" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer/AdoptButtonContainer" unique_id=1251996782]
+[node name="BuyChicken" type="Button" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/ChickenInfo/MarginContainer/AdoptButtonContainer" unique_id=1251996782]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
@@ -175,30 +164,16 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = SubResource("FontVariation_gn2j2")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_yibif")
-text = "Yes"
+text = "Buy"
 
-[node name="NoButton" type="Button" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer/AdoptButtonContainer" unique_id=1099763441]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = SubResource("FontVariation_lhf8x")
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxTexture_mmkjj")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_mmkjj")
-theme_override_styles/hover = SubResource("StyleBoxTexture_mmkjj")
-text = "No"
-
-[node name="RescueAnimalInfo2" type="NinePatchRect" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList" unique_id=689793370]
+[node name="PigInfo" type="NinePatchRect" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList" unique_id=846639718]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 texture = ExtResource("3_l5r3x")
 
-[node name="MarginContainer" type="MarginContainer" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo2" unique_id=723207328]
+[node name="MarginContainer" type="MarginContainer" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/PigInfo" unique_id=853353749]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -210,44 +185,51 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 5
 
-[node name="AnimalPicture" type="Sprite2D" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo2/MarginContainer" unique_id=999602017]
-position = Vector2(-24.999992, -15.000004)
-scale = Vector2(0.064229585, 0.056470025)
+[node name="AnimalPicture" type="Sprite2D" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/PigInfo/MarginContainer" unique_id=574959665]
+position = Vector2(-2.9999914, 8)
+scale = Vector2(0.09266666, 0.08980336)
+texture = ExtResource("7_eingd")
 centered = false
 
-[node name="AnimalInfoContainer" type="HBoxContainer" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo2/MarginContainer" unique_id=1578841078]
+[node name="AnimalInfoContainer" type="HBoxContainer" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/PigInfo/MarginContainer" unique_id=317253735]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-theme_override_constants/separation = 200
 
-[node name="AnimalPriceLabel" type="Label" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo2/MarginContainer/AnimalInfoContainer" unique_id=910938048]
+[node name="AnimalPriceLabel" type="Label" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/PigInfo/MarginContainer/AnimalInfoContainer" unique_id=1189909387]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("5_n5vl2")
-theme_override_font_sizes/font_size = 32
-text = "Name: Piglet
-From: Abandoned on farm"
+theme_override_font_sizes/font_size = 60
+text = "Pig"
 paragraph_separator = "/"
 
-[node name="AdoptButtonContainer" type="HBoxContainer" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo2/MarginContainer" unique_id=494723988]
+[node name="AdoptButtonContainer" type="HBoxContainer" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/PigInfo/MarginContainer" unique_id=958477353]
 custom_minimum_size = Vector2(175, 75)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-theme_override_constants/separation = 25
+theme_override_constants/separation = 100
 
-[node name="AnimalInfoLabel" type="Label" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo2/MarginContainer/AdoptButtonContainer" unique_id=813996646]
+[node name="PigAmount" type="Label" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/PigInfo/MarginContainer/AdoptButtonContainer" unique_id=1801626268]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_n5vl2")
+theme_override_font_sizes/font_size = 60
+text = "0/2"
+
+[node name="AnimalInfoLabel" type="Label" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/PigInfo/MarginContainer/AdoptButtonContainer" unique_id=1171244743]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("5_n5vl2")
 theme_override_font_sizes/font_size = 64
-text = "Price: 5g"
+text = "Price: 10g"
 horizontal_alignment = 1
 
-[node name="YesButton" type="Button" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo2/MarginContainer/AdoptButtonContainer" unique_id=1314843890]
+[node name="BuyPig" type="Button" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/PigInfo/MarginContainer/AdoptButtonContainer" unique_id=669526287]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -256,20 +238,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = SubResource("FontVariation_gn2j2")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_yibif")
-text = "Yes"
-
-[node name="NoButton" type="Button" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo2/MarginContainer/AdoptButtonContainer" unique_id=931847083]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = SubResource("FontVariation_lhf8x")
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxTexture_mmkjj")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_mmkjj")
-theme_override_styles/hover = SubResource("StyleBoxTexture_mmkjj")
-text = "No"
+text = "Buy"
 
 [node name="ConfirmUI" type="NinePatchRect" parent="RescueWindow/WindowBackground/MarginContainer" unique_id=1988065470]
 unique_name_in_owner = true
@@ -385,10 +354,8 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_7kst5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_om37d")
 theme_override_styles/hover = SubResource("StyleBoxTexture_fl31h")
 
-[connection signal="pressed" from="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer/AdoptButtonContainer/YesButton" to="RescueWindow" method="_on_yes_button_pressed"]
-[connection signal="pressed" from="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer/AdoptButtonContainer/NoButton" to="RescueWindow" method="_on_no_button_pressed"]
-[connection signal="pressed" from="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo2/MarginContainer/AdoptButtonContainer/YesButton" to="RescueWindow" method="_on_yes_button_pressed"]
-[connection signal="pressed" from="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo2/MarginContainer/AdoptButtonContainer/NoButton" to="RescueWindow" method="_on_no_button_pressed"]
+[connection signal="pressed" from="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/ChickenInfo/MarginContainer/AdoptButtonContainer/BuyChicken" to="RescueWindow" method="_on_buy_chicken_pressed"]
+[connection signal="pressed" from="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/PigInfo/MarginContainer/AdoptButtonContainer/BuyPig" to="RescueWindow" method="_on_buy_pig_pressed"]
 [connection signal="pressed" from="RescueWindow/WindowBackground/MarginContainer/ConfirmUI/MarginContainer/VBoxContainer/HBoxContainer/BuyButton" to="RescueWindow" method="_on_buy_button_pressed"]
 [connection signal="pressed" from="RescueWindow/WindowBackground/MarginContainer/ConfirmUI/MarginContainer/VBoxContainer/HBoxContainer/NoBuyButton" to="RescueWindow" method="_on_no_buy_button_pressed"]
 [connection signal="pressed" from="RescueWindow/WindowBackground/ExitWindowButton" to="RescueWindow" method="_on_exit_window_button_pressed"]

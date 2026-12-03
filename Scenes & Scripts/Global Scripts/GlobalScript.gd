@@ -25,6 +25,7 @@ func get_total_chicken(): #called when animal is bought
 	get_total_animals()
 
 signal pig_unlocked_changed
+signal pig_visible
 var total_pigs: int = 0
 var pig_unlocked: bool = false
 func unlock_pig() -> void:
@@ -33,6 +34,7 @@ func unlock_pig() -> void:
 	#automative updates bool
 func get_total_pig():
 	total_pigs+=1
+	pig_visible.emit
 	get_total_animals()
 
 #for back button; going back to previous scene
