@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bdhu7yi7utnwk" path="res://Scenes & Scripts/Map/Animal_Stats/Animal_Stats.gd" id="2_ajm28"]
 [ext_resource type="PackedScene" uid="uid://dl7wbxooqqrkq" path="res://Scenes & Scripts/Map/Animal_Stats/ChickenIcon.tscn" id="3_nwkkd"]
 [ext_resource type="PackedScene" uid="uid://c3io2b37swp5c" path="res://Scenes & Scripts/Map/Enclosure_chicken_sprite.tscn" id="4_v3fcw"]
+[ext_resource type="PackedScene" uid="uid://bvgi6ijglbci" path="res://Scenes & Scripts/Map/Animal_Stats/AnimalStatIcon.tscn" id="5_ajm28"]
 [ext_resource type="FontFile" uid="uid://cg0sgnllbk1h7" path="res://Art/Fonts/more-sugar.thin.ttf" id="5_xocug"]
 [ext_resource type="Texture2D" uid="uid://2r4dx8kbw3cj" path="res://Art/UI_Exports/BuildingScene/BuildSlotNorm.png" id="6_8y32p"]
 [ext_resource type="Texture2D" uid="uid://b63niww63ix3x" path="res://Art/UI_Exports/BuildingScene/BuildSlotClick.png" id="7_486lq"]
@@ -48,6 +49,7 @@ texture = ExtResource("1_nwkkd")
 script = ExtResource("2_ajm28")
 chicken_icon_scene = ExtResource("3_nwkkd")
 enclosure_chicken_scene = ExtResource("4_v3fcw")
+animal_stat_icon_scene = ExtResource("5_ajm28")
 
 [node name="SceneContainer" type="MarginContainer" parent="Background" unique_id=696251869]
 unique_name_in_owner = true
@@ -239,7 +241,8 @@ theme_override_constants/margin_bottom = 30
 [node name="VBoxContainer" type="VBoxContainer" parent="Background/SceneContainer/AnimalStatPatch/MarginContainer" unique_id=1976390196]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Background/SceneContainer/AnimalStatPatch/MarginContainer/VBoxContainer" unique_id=151020405]
+[node name="PlotNumber" type="Label" parent="Background/SceneContainer/AnimalStatPatch/MarginContainer/VBoxContainer" unique_id=151020405]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("5_xocug")
@@ -248,9 +251,10 @@ text = "Plot 1 Animals"
 horizontal_alignment = 1
 
 [node name="AnimalStatContainer" type="GridContainer" parent="Background/SceneContainer/AnimalStatPatch/MarginContainer/VBoxContainer" unique_id=1810774310]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/v_separation = 50
+theme_override_constants/v_separation = 150
 
 [node name="AnimalInvPatch" type="NinePatchRect" parent="Background/SceneContainer" unique_id=153941756]
 custom_minimum_size = Vector2(525, 800)

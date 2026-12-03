@@ -5,18 +5,22 @@ var selected_plot_id: String = ""
 
 func _on_plot_1_pressed() -> void:
 	selected_plot_id = "Enclosure1"
+	%BuildLabel.text = "Build: Plot 1"
 	%BuildWindowTab.visible = true
 
 func _on_plot_2_pressed() -> void:
 	selected_plot_id = "Enclosure2"
+	%BuildLabel.text = "Build: Plot 2"
 	%BuildWindowTab.visible = true
 
 func _on_plot_3_pressed() -> void:
 	selected_plot_id = "Enclosure3"
+	%BuildLabel.text = "Build: Plot 3"
 	%BuildWindowTab.visible = true
 
 func _on_plot_4_pressed() -> void:
 	selected_plot_id = "Enclosure4"
+	%BuildLabel.text = "Build: Plot 4"
 	%BuildWindowTab.visible = true
 
 #Back to previous scene

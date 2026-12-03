@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://bvgi6ijglbci"]
 
+[ext_resource type="Script" uid="uid://baj7x4522m22e" path="res://Scenes & Scripts/Map/Animal_Stats/animal_stat_icon.gd" id="1_3ppkw"]
 [ext_resource type="Texture2D" uid="uid://d38cxckouklf1" path="res://Art/Animals/Chicken/ChickenUI.png" id="1_xkuph"]
 [ext_resource type="FontFile" uid="uid://cg0sgnllbk1h7" path="res://Art/Fonts/more-sugar.thin.ttf" id="2_qsqxx"]
 [ext_resource type="Texture2D" uid="uid://bbbtwjm6psx7b" path="res://Art/UI_Exports/AnimalStats/HappinessBar.png" id="3_qsqxx"]
 
-[node name="AnimalStatIcon" type="Node2D" unique_id=834668868]
+[node name="AnimalStatIcon" type="Control" unique_id=157148961]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_3ppkw")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=921022536]
+layout_mode = 0
 offset_right = 303.0
 offset_bottom = 130.0
 

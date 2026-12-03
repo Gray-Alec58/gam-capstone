@@ -45,7 +45,11 @@ func _on_small_enclosure_1_pressed() -> void:
 	GlobalScript.enclosure_animal_type[enclosure_id] = "Chicken"
 	var chicken_id = GlobalScript.selected_chicken_id
 	if chicken_id == -1:
-		open_inventory()
+		if GlobalScript.enclosure_chickens[enclosure_id].size()>0:
+			close_inventory()
+			open_animal_stats(enclosure_id)
+		else:
+			open_inventory()
 		print("select a chicken first")
 		return
 	if chicken_id < 0 or chicken_id >= GlobalScript.rescued_chickens.size():
@@ -57,8 +61,10 @@ func _on_small_enclosure_1_pressed() -> void:
 	GlobalScript.rescued_chickens.remove_at(chicken_id)
 	GlobalScript.selected_chicken_id = -1
 	print(chicken_name, "placed in Plot")
+	inventory_panel.hide()
 	update_inventory()
-	
+	open_animal_stats(enclosure_id)
+
 
 func _on_small_enclosure_2_pressed() -> void:
 	var enclosure_id = "SmallEnclosure2"
@@ -68,7 +74,11 @@ func _on_small_enclosure_2_pressed() -> void:
 	open_animal_stats("SmallEnclosure2")
 	var chicken_id = GlobalScript.selected_chicken_id
 	if chicken_id == -1:
-		open_inventory()
+		if GlobalScript.enclosure_chickens[enclosure_id].size()>0:
+			close_inventory()
+			open_animal_stats(enclosure_id)
+		else:
+			open_inventory()
 		print("select a chicken first")
 		return
 	if chicken_id < 0 or chicken_id >= GlobalScript.rescued_chickens.size():
@@ -80,8 +90,10 @@ func _on_small_enclosure_2_pressed() -> void:
 	GlobalScript.rescued_chickens.remove_at(chicken_id)
 	GlobalScript.selected_chicken_id = -1
 	print(chicken_name, "placed in Plot")
+	inventory_panel.hide()
 	update_inventory()
-	
+	open_animal_stats(enclosure_id)
+
 
 func _on_small_enclosure_3_pressed() -> void:
 	var enclosure_id = "SmallEnclosure3"
@@ -91,7 +103,11 @@ func _on_small_enclosure_3_pressed() -> void:
 	open_animal_stats("SmallEnclosure3")
 	var chicken_id = GlobalScript.selected_chicken_id
 	if chicken_id == -1:
-		open_inventory()
+		if GlobalScript.enclosure_chickens[enclosure_id].size()>0:
+			close_inventory()
+			open_animal_stats(enclosure_id)
+		else:
+			open_inventory()
 		print("select a chicken first")
 		return
 	if chicken_id < 0 or chicken_id >= GlobalScript.rescued_chickens.size():
@@ -103,8 +119,10 @@ func _on_small_enclosure_3_pressed() -> void:
 	GlobalScript.rescued_chickens.remove_at(chicken_id)
 	GlobalScript.selected_chicken_id = -1
 	print(chicken_name, "placed in Plot")
+	inventory_panel.hide()
 	update_inventory()
-	
+	open_animal_stats(enclosure_id)
+
 
 func _on_small_enclosure_4_pressed() -> void:
 	var enclosure_id = "SmallEnclosure4"
@@ -114,7 +132,11 @@ func _on_small_enclosure_4_pressed() -> void:
 	open_animal_stats("SmallEnclosure4")
 	var chicken_id = GlobalScript.selected_chicken_id
 	if chicken_id == -1:
-		open_inventory()
+		if GlobalScript.enclosure_chickens[enclosure_id].size()>0:
+			close_inventory()
+			open_animal_stats(enclosure_id)
+		else:
+			open_inventory()
 		print("select a chicken first")
 		return
 	if chicken_id < 0 or chicken_id >= GlobalScript.rescued_chickens.size():
@@ -126,10 +148,13 @@ func _on_small_enclosure_4_pressed() -> void:
 	GlobalScript.rescued_chickens.remove_at(chicken_id)
 	GlobalScript.selected_chicken_id = -1
 	print(chicken_name, "placed in Plot")
+	inventory_panel.hide()
 	update_inventory()
-	
+	open_animal_stats(enclosure_id)
+
 
 func open_inventory():
+	%AnimalStatPatch.hide()
 	inventory_panel.show()
 	update_inventory()
 func close_inventory():
@@ -164,9 +189,24 @@ func add_chicken_to_enclosure(enclosure_node: Control, id:int):
 	chicken.visible = true
 
 
+@export var animal_stat_icon_scene: PackedScene
+@onready var animal_stats_container = %AnimalStatContainer
+
 func open_animal_stats(enclosure_id: String):
+	var plot_number = enclosure_id.trim_prefix("SmallEnclosure")
+	%PlotNumber.text = "Plot " + plot_number + " Animals"
 	var chickens = GlobalScript.enclosure_chickens.get(enclosure_id, [])
 	if chickens.size() >0:
 		%AnimalStatPatch.show()
+		update_animal_stats(enclosure_id)
 	else:
 		%AnimalStatPatch.hide()
+
+func update_animal_stats(enclosure_id: String):
+	for child in animal_stats_container.get_children():
+		child.queue_free()
+	var chickens = GlobalScript.enclosure_chickens.get(enclosure_id, [])
+	for chicken_name in chickens:
+		var animal_icon = animal_stat_icon_scene.instantiate()
+		animal_stats_container.add_child(animal_icon)
+		animal_icon.setup(chicken_name)
