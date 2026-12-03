@@ -102,6 +102,7 @@ theme_override_constants/separation = 4
 
 [node name="RescueAnimalInfo" type="NinePatchRect" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList" unique_id=861123427]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 texture = ExtResource("3_l5r3x")

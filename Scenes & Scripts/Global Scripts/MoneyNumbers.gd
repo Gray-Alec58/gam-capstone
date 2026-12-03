@@ -4,8 +4,8 @@ var total_time: float = 0.0
 #causes timer to constantly run despite scene changes
 var timer_running: bool = false
 var stream_start: bool = false
-var random_int
-var donations
+var random_int: int = 0
+var donations: int = 0
 
 func _process(delta):
 	if timer_running:
@@ -23,15 +23,18 @@ func gain_gold() -> void:
 		donations = GlobalScript.total_animals * random_int
 		GlobalScript.gold_increase(donations)
 		total_time = 0.0
-		display_moneyUI()
+		#display_moneyUI()
 		#print("money gained")
 
 #display money gained
 func display_number(value: int, position: Vector2):
 	var number = Label.new()
 	add_child(number)
-	number.global_position = position
 	number.text = str(value)
+	number.global_position = position
+	
+	#get_tree().current_scene.add_child(number)
+	
 	number.z_index = 5
 	number.label_settings = LabelSettings.new()
 	
@@ -60,6 +63,6 @@ func display_number(value: int, position: Vector2):
 	await tween.finished
 	number.queue_free()
 	
-var money_counter
-func display_moneyUI() -> void:
-	MoneyNumbers.display_number(donations, money_counter.global_position)
+#var money_counter
+#func display_moneyUI() -> void:
+#	MoneyNumbers.display_number(donations, money_counter.global_position)
