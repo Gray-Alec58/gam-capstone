@@ -10,13 +10,21 @@
 [ext_resource type="Texture2D" uid="uid://cl7her220nsjq" path="res://Art/UI_Exports/StartMenu/ExitButtonNorm.png" id="7_akot6"]
 [ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="7_hppi5"]
 [ext_resource type="Texture2D" uid="uid://dc6p00sj4tsmq" path="res://Art/UI_Exports/StartMenu/ExitButtonClick.png" id="7_ssogg"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="8_a0dpv"]
 [ext_resource type="Texture2D" uid="uid://4iwnttlhpxki" path="res://Art/UI_Exports/StartMenu/ExitButtonHover.png" id="8_akot6"]
+[ext_resource type="AudioStream" uid="uid://dam0qodbf8dv3" path="res://Audio/Sound effects/ChickSound3.mp3" id="9_eun7n"]
 [ext_resource type="Texture2D" uid="uid://ckijv5vshure4" path="res://Art/UI_Exports/popupui/YesButton.png" id="9_rjuq2"]
 [ext_resource type="AudioStream" uid="uid://bt1g7irrm5ggg" path="res://Audio/Music/WorestHarpsichord.mp3" id="10_c1457"]
 [ext_resource type="PackedScene" uid="uid://drhsgb33taw7r" path="res://Scenes/StartScreenAnim.tscn" id="10_rjuq2"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_akot6"]
 load_path = "res://.godot/imported/StartButtonHover.png-c81bd895c9f9b95648e960fcba944c0d.ctex"
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ks3gb"]
+streams_count = 3
+stream_0/stream = ExtResource("7_hppi5")
+stream_1/stream = ExtResource("8_a0dpv")
+stream_2/stream = ExtResource("9_eun7n")
 
 [node name="StartScreen" type="Node2D" unique_id=330657146]
 script = ExtResource("1_60ddj")
@@ -60,7 +68,9 @@ script = ExtResource("5_357se")
 stream = ExtResource("6_64bn7")
 
 [node name="ClickOne" type="AudioStreamPlayer" parent="Background/MenuContainer/VBoxContainer/StartTextB" unique_id=33481373]
-stream = ExtResource("7_hppi5")
+stream = SubResource("AudioStreamRandomizer_ks3gb")
+max_polyphony = 4
+bus = &"Sound Effects"
 
 [node name="Label" type="Label" parent="Background/MenuContainer/VBoxContainer/StartTextB" unique_id=892780039]
 layout_mode = 1
@@ -114,11 +124,11 @@ offset_right = -2082.6802
 offset_bottom = -818.52
 icon = ExtResource("9_rjuq2")
 
-[node name="Bad Music overlay" type="AudioStreamPlayer" parent="Background/Maggie Button" unique_id=1275015078]
+[node name="Bad_Music_Overlay" type="AudioStreamPlayer" parent="Background/Maggie Button" unique_id=1275015078]
 stream = ExtResource("10_c1457")
 volume_db = 4.561
 
-[node name="Label" type="Label" parent="Background/Maggie Button/Bad Music overlay" unique_id=315053370]
+[node name="Label" type="Label" parent="Background/Maggie Button/Bad_Music_Overlay" unique_id=315053370]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -141,5 +151,7 @@ position = Vector2(-1, -32)
 
 [connection signal="pressed" from="Background/MenuContainer/VBoxContainer/StartTextB" to="." method="_on_texture_button_pressed"]
 [connection signal="toggled" from="Background/MenuContainer/VBoxContainer/StartTextB" to="." method="_on_start_text_b_toggled"]
+[connection signal="focus_entered" from="Background/MenuContainer/VBoxContainer/ExitTextB" to="Background/MenuContainer/VBoxContainer/StartTextB" method="_on_exit_text_b_focus_entered"]
 [connection signal="pressed" from="Background/MenuContainer/VBoxContainer/ExitTextB" to="." method="_on_exit_text_b_pressed"]
+[connection signal="pressed" from="Background/Maggie Button" to="." method="_on_maggie_button_pressed"]
 [connection signal="toggled" from="Background/Maggie Button" to="." method="_on_button_toggled"]

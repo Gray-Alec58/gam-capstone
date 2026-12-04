@@ -6,9 +6,11 @@ extends MarginContainer
 @export var RescueWindow: MarginContainer
 @export var ExpandWindow: MarginContainer
 @export var FundraiseWindow: MarginContainer
+@onready var ClickOne = $Background/MenuContainer/VBoxContainer/StartTextB/ClickOne
 #reserach button reveals the reserach window
 #sets visability of other windows to false
 func _on_research_texture_button_pressed() -> void:
+	ClickOne.play()
 	ResearchWindow1.visible = true
 	ResearchWindow2.visible = false
 	RescueWindow.visible = false
@@ -17,6 +19,7 @@ func _on_research_texture_button_pressed() -> void:
 #rescue button reveals the rescue window
 #sets visability of other windows to false
 func _on_rescue_texture_button_pressed() -> void:
+	ClickOne.play()
 	ResearchWindow1.visible = false
 	ResearchWindow2.visible = false
 	RescueWindow.visible = true
@@ -25,6 +28,7 @@ func _on_rescue_texture_button_pressed() -> void:
 #build or expand button reveals the build window
 #sets visability of other windows to false
 func _on_build_texture_button_pressed() -> void:
+	ClickOne.play()
 	ResearchWindow1.visible = false
 	ResearchWindow2.visible = false
 	RescueWindow.visible = false
@@ -33,6 +37,7 @@ func _on_build_texture_button_pressed() -> void:
 #fundraise button reveals the fundraise window
 #sets visability of other windows to false
 func _on_fundraise_texture_button_pressed() -> void:
+	ClickOne.play()
 	ResearchWindow1.visible = false
 	ResearchWindow2.visible = false
 	RescueWindow.visible = false
@@ -46,6 +51,7 @@ func _on_fundraise_texture_button_pressed() -> void:
 #farm animal button reveals the second research window
 #sets visability of other windows to false
 func _on_farm_animal_texture_button_pressed() -> void:
+	ClickOne.play()
 	ResearchWindow1.visible = false
 	ResearchWindow2.visible = true
 	RescueWindow.visible = false
@@ -54,6 +60,7 @@ func _on_farm_animal_texture_button_pressed() -> void:
 
 #When build button is pressed goes to map scene
 func _on_build_text_b_pressed() -> void:
+	ClickOne.play()
 	GlobalScript.open_scene("res://Scenes/Map_Scene.tscn")
 	
 	

@@ -19,6 +19,9 @@
 [ext_resource type="Texture2D" uid="uid://pgurlerf3n2t" path="res://Art/UI_Exports/popupui/PopUpBG.png" id="14_67n0y"]
 [ext_resource type="Texture2D" uid="uid://ckijv5vshure4" path="res://Art/UI_Exports/popupui/YesButton.png" id="15_cwams"]
 [ext_resource type="Texture2D" uid="uid://cd0kx1a2kjtpt" path="res://Art/UI_Exports/popupui/NoButton.png" id="16_1ye32"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="20_sx4td"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="21_u52nf"]
+[ext_resource type="AudioStream" uid="uid://dam0qodbf8dv3" path="res://Audio/Sound effects/ChickSound3.mp3" id="22_b6vvj"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2kmgm"]
 texture = ExtResource("2_k6xkw")
@@ -84,6 +87,12 @@ texture_margin_left = 15.0
 texture_margin_top = 15.0
 texture_margin_right = 15.0
 texture_margin_bottom = 15.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_i5ou7"]
+streams_count = 3
+stream_0/stream = ExtResource("20_sx4td")
+stream_1/stream = ExtResource("21_u52nf")
+stream_2/stream = ExtResource("22_b6vvj")
 
 [node name="BuildingUi" type="Control" unique_id=805416022]
 layout_mode = 3
@@ -375,6 +384,10 @@ offset_transform_position = Vector2(-25, -25)
 texture_normal = ExtResource("11_14tuw")
 texture_pressed = ExtResource("12_nvbxt")
 texture_hover = ExtResource("13_rffyn")
+
+[node name="ClickOne" type="AudioStreamPlayer" parent="." unique_id=873624858]
+stream = SubResource("AudioStreamRandomizer_i5ou7")
+bus = &"Sound Effects"
 
 [connection signal="pressed" from="Background/BuildSceneContainer/PlotContainer/TopPlotContainer/Plot1" to="Background/BuildSceneContainer" method="_on_plot_1_pressed"]
 [connection signal="pressed" from="Background/BuildSceneContainer/BuildWindowTab/MarginContainer/VBoxContainer/SEnclosureButton" to="Background/BuildSceneContainer" method="_on_s_enclosure_button_pressed"]

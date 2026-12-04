@@ -57,6 +57,9 @@
 [ext_resource type="Script" uid="uid://bcjmo6b1x1vao" path="res://Scenes/chicken_sprite.gd" id="49_ik20o"]
 [ext_resource type="Texture2D" uid="uid://b8p3kl0p2bxnp" path="res://Art/PigAnims/PigIdleSpritesheet.png" id="50_x0hwp"]
 [ext_resource type="Script" uid="uid://cagvx8iib8eh1" path="res://Scenes/pig_sprite.gd" id="51_nr7wr"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="58_rbkt3"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="59_x8oo3"]
+[ext_resource type="AudioStream" uid="uid://dam0qodbf8dv3" path="res://Audio/Sound effects/ChickSound3.mp3" id="60_q16fu"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6fdxm"]
 texture = ExtResource("15_vfmy3")
@@ -287,6 +290,12 @@ texture_margin_left = 15.0
 texture_margin_top = 15.0
 texture_margin_right = 15.0
 texture_margin_bottom = 15.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_daa0c"]
+streams_count = 3
+stream_0/stream = ExtResource("58_rbkt3")
+stream_1/stream = ExtResource("59_x8oo3")
+stream_2/stream = ExtResource("60_q16fu")
 
 [node name="ComputerScreen" type="Control" unique_id=26936767]
 layout_mode = 3
@@ -1356,6 +1365,10 @@ texture_pressed = ExtResource("41_q7d4u")
 texture_hover = ExtResource("42_lehph")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="ClickOne" type="AudioStreamPlayer" parent="." unique_id=1311184132]
+stream = SubResource("AudioStreamRandomizer_daa0c")
+bus = &"Sound Effects"
 
 [connection signal="pressed" from="FullScreenContainer/AppContainer/ResearchTextB" to="FullScreenContainer" method="_on_research_texture_button_pressed"]
 [connection signal="pressed" from="FullScreenContainer/AppContainer/RescueTextB" to="FullScreenContainer" method="_on_rescue_texture_button_pressed"]

@@ -13,6 +13,10 @@
 [ext_resource type="Texture2D" uid="uid://dtrh3c0mkfakn" path="res://Art/UI_Exports/Enclosures/SmallEnclosureClick.png" id="8_yh1tl"]
 [ext_resource type="Texture2D" uid="uid://qjlwaujtrhww" path="res://Art/UI_Exports/Map/BackArrowHover.png" id="9_i7cev"]
 [ext_resource type="Texture2D" uid="uid://bhm21rlnro5ds" path="res://Art/UI_Exports/Enclosures/SmallEnclosureHover.png" id="9_k4vsw"]
+[ext_resource type="AudioStream" uid="uid://d0ds4fcn5enk5" path="res://Audio/Sound effects/UpgadeSounds2Pixalbay.mp3" id="14_yh1tl"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="15_f0l1j"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="16_p25jh"]
+[ext_resource type="AudioStream" uid="uid://dam0qodbf8dv3" path="res://Audio/Sound effects/ChickSound3.mp3" id="17_fvdtc"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tpboi"]
 texture = ExtResource("3_5wrbs")
@@ -31,6 +35,12 @@ texture = ExtResource("8_yh1tl")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p25jh"]
 texture = ExtResource("9_k4vsw")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_iblum"]
+streams_count = 3
+stream_0/stream = ExtResource("15_f0l1j")
+stream_1/stream = ExtResource("16_p25jh")
+stream_2/stream = ExtResource("17_fvdtc")
 
 [node name="AnimalStats" type="Control" unique_id=819108452]
 layout_mode = 3
@@ -239,6 +249,13 @@ size_flags_vertical = 8
 texture_normal = ExtResource("7_uxmwp")
 texture_pressed = ExtResource("8_5fovv")
 texture_hover = ExtResource("9_i7cev")
+
+[node name="Upgrade" type="AudioStreamPlayer2D" parent="." unique_id=1716376557]
+stream = ExtResource("14_yh1tl")
+
+[node name="ClickOne" type="AudioStreamPlayer" parent="." unique_id=1989273203]
+stream = SubResource("AudioStreamRandomizer_iblum")
+bus = &"Sound Effects"
 
 [connection signal="pressed" from="Background/SceneContainer/EnclosureContainer/TopEnclosureContainer/TopRowControl/SmallEnclosure1" to="Background" method="_on_small_enclosure_1_pressed"]
 [connection signal="pressed" from="Background/SceneContainer/BackTextButton" to="Background" method="_on_back_text_button_pressed"]
