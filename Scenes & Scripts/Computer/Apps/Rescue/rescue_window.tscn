@@ -6,10 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://d38cxckouklf1" path="res://Art/Animals/Chicken/ChickenUI.png" id="4_eingd"]
 [ext_resource type="FontFile" uid="uid://cg0sgnllbk1h7" path="res://Art/Fonts/more-sugar.thin.ttf" id="5_n5vl2"]
 [ext_resource type="Texture2D" uid="uid://cbba2owlie7gv" path="res://Art/UI_Exports/RescueApp/RescueYesButton.png" id="6_7kst5"]
+[ext_resource type="Texture2D" uid="uid://t35n5glo1hts" path="res://Art/UI_Exports/RescueApp/RescueYesButtonClick.png" id="7_7kst5"]
 [ext_resource type="Texture2D" uid="uid://bhxdgga281bx8" path="res://Art/UI_Exports/RescueApp/RescueNoButton.png" id="7_om37d"]
 [ext_resource type="Texture2D" uid="uid://pgurlerf3n2t" path="res://Art/UI_Exports/popupui/PopUpBG.png" id="8_fl31h"]
+[ext_resource type="Texture2D" uid="uid://c7bsugepvk36s" path="res://Art/UI_Exports/RescueApp/RescueYesButtonHover.png" id="8_om37d"]
 [ext_resource type="Texture2D" uid="uid://ckijv5vshure4" path="res://Art/UI_Exports/popupui/YesButton.png" id="9_85r5b"]
+[ext_resource type="Texture2D" uid="uid://bcediadtrjr6i" path="res://Art/UI_Exports/RescueApp/RescueNoButtonClick.png" id="10_fl31h"]
 [ext_resource type="Texture2D" uid="uid://cd0kx1a2kjtpt" path="res://Art/UI_Exports/popupui/NoButton.png" id="10_ivfha"]
+[ext_resource type="Texture2D" uid="uid://bwq8m2eoevb25" path="res://Art/UI_Exports/RescueApp/RescueNoButtonHover.png" id="11_85r5b"]
 [ext_resource type="Texture2D" uid="uid://drhpo4a0fogej" path="res://Art/UI_Exports/AppWindowButtons/XButton.png" id="11_o4lus"]
 [ext_resource type="Texture2D" uid="uid://be4meaxwbbb0e" path="res://Art/UI_Exports/AppWindowButtons/XClick.png" id="12_eingd"]
 [ext_resource type="Texture2D" uid="uid://dg7doiujpbm64" path="res://Art/UI_Exports/AppWindowButtons/XHover.png" id="13_n5vl2"]
@@ -24,6 +28,12 @@ texture_margin_top = 10.0
 texture_margin_right = 10.0
 texture_margin_bottom = 10.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jxpcd"]
+texture = ExtResource("7_7kst5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jdxup"]
+texture = ExtResource("8_om37d")
+
 [sub_resource type="FontVariation" id="FontVariation_lhf8x"]
 base_font = ExtResource("5_n5vl2")
 
@@ -33,6 +43,12 @@ texture_margin_left = 10.0
 texture_margin_top = 10.0
 texture_margin_right = 10.0
 texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_85r5b"]
+texture = ExtResource("10_fl31h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ivfha"]
+texture = ExtResource("11_85r5b")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bh15v"]
 texture = ExtResource("9_85r5b")
@@ -175,6 +191,8 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = SubResource("FontVariation_gn2j2")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_yibif")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jxpcd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jdxup")
 text = "Yes"
 
 [node name="NoButton" type="Button" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer/AdoptButtonContainer" unique_id=1099763441]
@@ -187,8 +205,8 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = SubResource("FontVariation_lhf8x")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_mmkjj")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_mmkjj")
-theme_override_styles/hover = SubResource("StyleBoxTexture_mmkjj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_85r5b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ivfha")
 text = "No"
 
 [node name="RescueAnimalInfo2" type="NinePatchRect" parent="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList" unique_id=689793370]
