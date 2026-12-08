@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://d38cxckouklf1" path="res://Art/Animals/Chicken/ChickenUI.png" id="1_afa52"]
 
-
 [sub_resource type="Animation" id="Animation_g61qi"]
 length = 0.001
 tracks/0/type = "value"
