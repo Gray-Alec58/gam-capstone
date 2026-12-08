@@ -1,0 +1,71 @@
+*Reference all items by UID to prevent issues with pathing
+
+*Preloading the UID for a scene. 
+This makes it to where calling the scene is not path based.
+Can copy string directly into code if passing variable as a string
+	#preloading via UID to safely keep track of scene even if it is moved
+	var next_scene = preload("uid://ddkswpsnmco8s") #copy UID by right-clicking scene
+	#add code into whatever causes scene change
+	get.tree().change_scene_to_packed(next_scene)
+
+random number generator
+# Random integer between 1 and 10 (inclusive)
+	var random_int = randi_range(1, 10)
+	
+	# Random float between 0.0 and 1.0
+	var random_float = randf()
+	
+	# Random float within a custom range
+	var custom_float = randf_range(-5.5, 5.5)
+	
+	# Pick a random item from an array
+	var loot = ["Sword", "Shield", "Potion"]
+	var chosen_item = loot.pick_random()
+
+
+func gain_gold() -> void:
+	if(total_time > 5):
+		random_int = randi_range(1, 5)
+		#var random_int = 5
+		donations = GlobalScript.total_animals * random_int
+		GlobalScript.gold_increase(donations)
+		total_time = 0.0
+		#display_moneyUI()
+		#print("money gained")
+
+#display money gained
+func display_number(value: int, position: Vector2):
+	var number = Label.new()
+	add_child(number)
+	number.text = str(value)
+	number.global_position = position
+	
+	#get_tree().current_scene.add_child(number)
+	
+	number.z_index = 5
+	number.label_settings = LabelSettings.new()
+	
+	number.label_settings.font = preload('uid://cg0sgnllbk1h7')
+	number.label_settings.font_color = '#bd943c'
+	number.label_settings.font_size = 64
+	number.label_settings.outline_color = '3c2d0b'
+	number.label_settings.outline_size = 28
+	
+	#call_deferred("add_child", number)
+	#add_child(number)
+	await get_tree().process_frame
+	
+	#await number.resized
+	#number.pivot_offset = Vector2(number.size / 2)
+	number.pivot_offset = number.size/2
+	
+	#var tween = get_tree().create_tween()
+	var start_y = number.position.y
+	var tween = create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(number, "position:y", number.position.y - 24, 0.25).set_ease(Tween.EASE_OUT)
+	tween.tween_property(number, "position:y", number.position.y, 0.5).set_ease(Tween.EASE_IN).set_delay(0.25)
+	tween.tween_property(number, "scale", Vector2.ZERO, 0.25).set_ease(Tween.EASE_IN).set_delay(0.5)
+	
+	await tween.finished
+	number.queue_free()

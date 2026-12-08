@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bvgi6ijglbci"]
+
+[ext_resource type="Script" uid="uid://baj7x4522m22e" path="res://Scenes & Scripts/Map/Animal_Stats/animal_stat_icon.gd" id="1_3ppkw"]
+[ext_resource type="Texture2D" uid="uid://d38cxckouklf1" path="res://Art/Animals/Chicken/ChickenUI.png" id="1_xkuph"]
+[ext_resource type="FontFile" uid="uid://cg0sgnllbk1h7" path="res://Art/Fonts/more-sugar.thin.ttf" id="2_qsqxx"]
+[ext_resource type="Texture2D" uid="uid://bbbtwjm6psx7b" path="res://Art/UI_Exports/AnimalStats/HappinessBar.png" id="3_qsqxx"]
+
+[node name="AnimalStatIcon" type="Control" unique_id=157148961]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_3ppkw")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=921022536]
+layout_mode = 0
+offset_right = 303.0
+offset_bottom = 130.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=871694668]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="ChickenUI" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1092597354]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("1_xkuph")
+expand_mode = 1
+
+[node name="ChickenStatName" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1305977010]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_qsqxx")
+theme_override_font_sizes/font_size = 20
+text = "McChicken"
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=288698704]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+
+[node name="HappinessBar" type="TextureRect" parent="MarginContainer/VBoxContainer2" unique_id=97906262]
+custom_minimum_size = Vector2(175, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = ExtResource("3_qsqxx")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer2" unique_id=1958748462]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_qsqxx")
+text = "Happiness"
+horizontal_alignment = 1
