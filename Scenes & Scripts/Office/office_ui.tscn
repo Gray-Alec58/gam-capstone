@@ -9,8 +9,14 @@
 [ext_resource type="Texture2D" uid="uid://c7v82mmkf51xb" path="res://Art/UI_Exports/InfoBar/YearBox.png" id="11_uloks"]
 [ext_resource type="Texture2D" uid="uid://botjgi14ds21y" path="res://Art/UI_Exports/InfoBar/MonthDayBox.png" id="12_p4v6u"]
 [ext_resource type="Script" uid="uid://c06j6lv00eye6" path="res://Scenes & Scripts/Office/year_label.gd" id="12_x553p"]
+[ext_resource type="AudioStream" uid="uid://50mdtdqe5qqc" path="res://Audio/Sound effects/MoneyCollect1.mp3" id="13_3kmqj"]
 [ext_resource type="Script" uid="uid://cr2av0mxp4it1" path="res://Scenes & Scripts/Office/month_label.gd" id="13_uloks"]
+[ext_resource type="AudioStream" uid="uid://3i753hkgnnl2" path="res://Audio/Sound effects/moneyCollect2.mp3" id="14_foy5x"]
+[ext_resource type="AudioStream" uid="uid://dijnhgapp7uvi" path="res://Audio/Sound effects/MoneyCollect3.mp3" id="15_r014d"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="16_cpgv0"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="17_gl4p4"]
 [ext_resource type="Texture2D" uid="uid://hjhase4hckgs" path="res://Art/UI_Exports/ResearchApp/ResearchAnimalHover.png" id="17_r014d"]
+[ext_resource type="AudioStream" uid="uid://h72gw6flwvd2" path="res://Audio/Sound effects/Click three.mp3" id="18_dco0x"]
 [ext_resource type="Texture2D" uid="uid://h0vshu0lev6o" path="res://Art/UI_Exports/ResearchApp/ResearchAnimalClick.png" id="18_gl4p4"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gl4p4"]
@@ -21,6 +27,18 @@ texture = ExtResource("18_gl4p4")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pjsa1"]
 texture = ExtResource("17_r014d")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pjsa1"]
+streams_count = 3
+stream_0/stream = ExtResource("16_cpgv0")
+stream_1/stream = ExtResource("17_gl4p4")
+stream_2/stream = ExtResource("18_dco0x")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_y3qi3"]
+streams_count = 3
+stream_0/stream = ExtResource("13_3kmqj")
+stream_1/stream = ExtResource("14_foy5x")
+stream_2/stream = ExtResource("15_r014d")
 
 [node name="OfficeUI" type="Control" unique_id=1844209491]
 layout_mode = 3
@@ -155,5 +173,13 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_gl4p4")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_dco0x")
 theme_override_styles/hover = SubResource("StyleBoxTexture_pjsa1")
 text = "MENU"
+
+[node name="Clicksound" type="AudioStreamPlayer" parent="MarginContainer/InfoBarContainer/HBoxContainer" unique_id=1085539921]
+stream = SubResource("AudioStreamRandomizer_pjsa1")
+max_polyphony = 4
+
+[node name="Moneyearned" type="AudioStreamPlayer2D" parent="MarginContainer/InfoBarContainer/HBoxContainer" unique_id=516186755]
+position = Vector2(-36, -5)
+stream = SubResource("AudioStreamRandomizer_y3qi3")
 
 [connection signal="pressed" from="MarginContainer/InfoBarContainer/HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]

@@ -17,6 +17,12 @@
 [ext_resource type="Texture2D" uid="uid://drhpo4a0fogej" path="res://Art/UI_Exports/AppWindowButtons/XButton.png" id="14_nsjeu"]
 [ext_resource type="Texture2D" uid="uid://be4meaxwbbb0e" path="res://Art/UI_Exports/AppWindowButtons/XClick.png" id="15_yopit"]
 [ext_resource type="Texture2D" uid="uid://dg7doiujpbm64" path="res://Art/UI_Exports/AppWindowButtons/XHover.png" id="16_7l8mu"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="18_qip5e"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="19_vvrgv"]
+[ext_resource type="AudioStream" uid="uid://h72gw6flwvd2" path="res://Audio/Sound effects/Click three.mp3" id="20_cmuxi"]
+[ext_resource type="AudioStream" uid="uid://b7cybmss64fys" path="res://Audio/Sound effects/Finish the research point Sounds Pixalbay.mp3" id="21_cmuxi"]
+[ext_resource type="AudioStream" uid="uid://3fh0w0sx6ho0" path="res://Audio/Sound effects/PostiveSound_Pizabay.mp3" id="22_kyrlr"]
+[ext_resource type="AudioStream" uid="uid://uvuoipkxae6g" path="res://Audio/Sound effects/freesound_community-page-flip-47177.mp3" id="23_kyrlr"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s8s51"]
 texture = ExtResource("9_qip5e")
@@ -112,6 +118,12 @@ texture = ExtResource("15_yopit")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x8qmx"]
 texture = ExtResource("16_7l8mu")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kyrlr"]
+streams_count = 3
+stream_0/stream = ExtResource("18_qip5e")
+stream_1/stream = ExtResource("19_vvrgv")
+stream_2/stream = ExtResource("20_cmuxi")
 
 [node name="Research Window 2" type="Control" unique_id=1288550825]
 custom_minimum_size = Vector2(1500, 800)
@@ -451,6 +463,26 @@ size_flags_vertical = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_ndgsj")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_n8b2h")
 theme_override_styles/hover = SubResource("StyleBoxTexture_x8qmx")
+
+[node name="Clicksound" type="AudioStreamPlayer" parent="ResearchWindow2/WindowBackground/ExitWindowButton" unique_id=432874876]
+stream = SubResource("AudioStreamRandomizer_kyrlr")
+max_polyphony = 4
+
+[node name="FinishResearchPoint" type="AudioStreamPlayer2D" parent="ResearchWindow2/WindowBackground/ExitWindowButton/Clicksound" unique_id=674233937]
+stream = ExtResource("21_cmuxi")
+max_polyphony = 4
+
+[node name="ClickReseachPoint" type="AudioStreamPlayer2D" parent="ResearchWindow2/WindowBackground/ExitWindowButton/Clicksound/FinishResearchPoint" unique_id=458669221]
+stream = ExtResource("22_kyrlr")
+max_polyphony = 4
+
+[node name="Page Turn" type="AudioStreamPlayer2D" parent="ResearchWindow2/WindowBackground/ExitWindowButton/Clicksound/FinishResearchPoint/ClickReseachPoint" unique_id=1251463245]
+stream = ExtResource("23_kyrlr")
+max_polyphony = 4
+
+[node name="Postive" type="AudioStreamPlayer2D" parent="ResearchWindow2/WindowBackground/ExitWindowButton/Clicksound/FinishResearchPoint/ClickReseachPoint/Page Turn" unique_id=331735269]
+stream = ExtResource("22_kyrlr")
+max_polyphony = 4
 
 [connection signal="pressed" from="ResearchWindow2/WindowBackground/ScreenContainer/LeftResearchContainer/ResearchPointTexB" to="ResearchWindow2" method="_on_research_point_tex_b_pressed"]
 [connection signal="pressed" from="ResearchWindow2/WindowBackground/ScreenContainer/RightReserachContainer/TopAnimalButtonContainer/AnimalButton1" to="ResearchWindow2" method="_on_animal_button_1_pressed"]

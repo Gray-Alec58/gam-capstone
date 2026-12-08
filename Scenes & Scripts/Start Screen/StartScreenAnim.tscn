@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://drhsgb33taw7r"]
 
 [ext_resource type="Texture2D" uid="uid://d38cxckouklf1" path="res://Art/Animals/Chicken/ChickenUI.png" id="1_afa52"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="2_m6trk"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="3_e2m0u"]
+[ext_resource type="AudioStream" uid="uid://h72gw6flwvd2" path="res://Audio/Sound effects/Click three.mp3" id="4_mx4gw"]
 
 [sub_resource type="Animation" id="Animation_g61qi"]
 length = 0.001
@@ -62,6 +65,12 @@ _data = {
 &"StartChickenWalk": SubResource("Animation_bumg0")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_knsi4"]
+streams_count = 3
+stream_0/stream = ExtResource("2_m6trk")
+stream_1/stream = ExtResource("3_e2m0u")
+stream_2/stream = ExtResource("4_mx4gw")
+
 [node name="StartScreenAnim" type="Node2D" unique_id=1792623498]
 
 [node name="Chimken" type="Sprite2D" parent="." unique_id=2005456569]
@@ -72,3 +81,7 @@ texture = ExtResource("1_afa52")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=728460612]
 libraries/ = SubResource("AnimationLibrary_hfr1s")
+
+[node name="Clicksound" type="AudioStreamPlayer" parent="." unique_id=1753446982]
+stream = SubResource("AudioStreamRandomizer_knsi4")
+max_polyphony = 4

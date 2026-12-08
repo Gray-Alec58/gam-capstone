@@ -15,6 +15,9 @@
 [ext_resource type="Texture2D" uid="uid://drhpo4a0fogej" path="res://Art/UI_Exports/AppWindowButtons/XButton.png" id="13_mhfx1"]
 [ext_resource type="Texture2D" uid="uid://be4meaxwbbb0e" path="res://Art/UI_Exports/AppWindowButtons/XClick.png" id="14_c7eor"]
 [ext_resource type="Texture2D" uid="uid://dg7doiujpbm64" path="res://Art/UI_Exports/AppWindowButtons/XHover.png" id="15_74mwu"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="16_u8d8u"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="17_wo5cv"]
+[ext_resource type="AudioStream" uid="uid://h72gw6flwvd2" path="res://Audio/Sound effects/Click three.mp3" id="18_jcd2h"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0vwhf"]
 texture = ExtResource("13_mhfx1")
@@ -33,6 +36,12 @@ texture = ExtResource("13_mhfx1")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_74mwu"]
 texture = ExtResource("13_mhfx1")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_eh32u"]
+streams_count = 3
+stream_0/stream = ExtResource("16_u8d8u")
+stream_1/stream = ExtResource("17_wo5cv")
+stream_2/stream = ExtResource("18_jcd2h")
 
 [node name="Expand Window" type="Control" unique_id=1598065010]
 custom_minimum_size = Vector2(1500, 800)
@@ -193,6 +202,11 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_6a4wy")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_c7eor")
 theme_override_styles/hover = SubResource("StyleBoxTexture_74mwu")
 
+[node name="Clicksound" type="AudioStreamPlayer" parent="." unique_id=195164562]
+stream = SubResource("AudioStreamRandomizer_eh32u")
+max_polyphony = 4
+
 [connection signal="pressed" from="ExpandWindow/NinePatchRect/MarginContainer/VBoxContainer/ButtonContainer/BuildTextB" to="." method="_on_build_text_b_pressed"]
+[connection signal="pressed" from="ExpandWindow/NinePatchRect/MarginContainer/VBoxContainer/UpgradeTextB" to="." method="_on_upgrade_text_b_pressed"]
 [connection signal="pressed" from="ExpandWindow/NinePatchRect/ExitWindowButton" to="." method="_on_exit_window_button_pressed"]
 [connection signal="pressed" from="ExpandWindow/CloseWindowButton" to="." method="_on_close_window_button_pressed"]

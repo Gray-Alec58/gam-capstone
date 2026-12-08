@@ -17,6 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://e158mk1dsqjb" path="res://Art/UI_Exports/Map/BackArrowClick.png" id="14_0cd3i"]
 [ext_resource type="Texture2D" uid="uid://pgurlerf3n2t" path="res://Art/UI_Exports/popupui/PopUpBG.png" id="14_djhwl"]
 [ext_resource type="Texture2D" uid="uid://qjlwaujtrhww" path="res://Art/UI_Exports/Map/BackArrowHover.png" id="15_yh68u"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="18_8y32p"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="19_486lq"]
+[ext_resource type="AudioStream" uid="uid://h72gw6flwvd2" path="res://Audio/Sound effects/Click three.mp3" id="20_3v7hx"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tpboi"]
 texture = ExtResource("6_8y32p")
@@ -35,6 +38,12 @@ texture = ExtResource("10_jgyr3")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p25jh"]
 texture = ExtResource("11_x0ot8")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0rb3s"]
+streams_count = 3
+stream_0/stream = ExtResource("18_8y32p")
+stream_1/stream = ExtResource("19_486lq")
+stream_2/stream = ExtResource("20_3v7hx")
 
 [node name="AnimalStats" type="Control" unique_id=819108452]
 layout_mode = 3
@@ -326,6 +335,10 @@ size_flags_vertical = 8
 texture_normal = ExtResource("13_q6sja")
 texture_pressed = ExtResource("14_0cd3i")
 texture_hover = ExtResource("15_yh68u")
+
+[node name="Clicksound" type="AudioStreamPlayer" parent="Background" unique_id=1394562496]
+stream = SubResource("AudioStreamRandomizer_0rb3s")
+max_polyphony = 4
 
 [connection signal="pressed" from="Background/SceneContainer/EnclosureContainer/TopEnclosureContainer/TopRowControl/SmallEnclosure1" to="Background" method="_on_small_enclosure_1_pressed"]
 [connection signal="pressed" from="Background/SceneContainer/EnclosureContainer/TopEnclosureContainer/TopRowControl/SmallEnclosure2" to="Background" method="_on_small_enclosure_2_pressed"]

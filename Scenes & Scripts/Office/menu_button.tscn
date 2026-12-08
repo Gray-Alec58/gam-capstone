@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://cl7her220nsjq" path="res://Art/UI_Exports/StartMenu/ExitButtonNorm.png" id="6_3eimb"]
 [ext_resource type="Texture2D" uid="uid://dc6p00sj4tsmq" path="res://Art/UI_Exports/StartMenu/ExitButtonClick.png" id="7_26p70"]
 [ext_resource type="Texture2D" uid="uid://4iwnttlhpxki" path="res://Art/UI_Exports/StartMenu/ExitButtonHover.png" id="8_sc1hl"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="10_y1ue0"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="11_3eimb"]
+[ext_resource type="AudioStream" uid="uid://h72gw6flwvd2" path="res://Audio/Sound effects/Click three.mp3" id="12_26p70"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fsbkp"]
 texture = ExtResource("2_1x168")
@@ -39,6 +42,12 @@ texture_margin_left = 15.0
 texture_margin_top = 15.0
 texture_margin_right = 15.0
 texture_margin_bottom = 15.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_sc1hl"]
+streams_count = 3
+stream_0/stream = ExtResource("10_y1ue0")
+stream_1/stream = ExtResource("11_3eimb")
+stream_2/stream = ExtResource("12_26p70")
 
 [node name="MenuButton" type="Control" unique_id=1983202392]
 layout_mode = 3
@@ -116,6 +125,10 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2u1sm")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_35rip")
 theme_override_styles/hover = SubResource("StyleBoxTexture_jsnpv")
 text = "EXIT"
+
+[node name="Clicksound" type="AudioStreamPlayer" parent="." unique_id=1868076328]
+stream = SubResource("AudioStreamRandomizer_sc1hl")
+max_polyphony = 4
 
 [connection signal="pressed" from="MenuWindow/MarginContainer/CloseMenuButton" to="." method="_on_close_menu_button_pressed"]
 [connection signal="pressed" from="MenuWindow/MarginContainer/ButtonContainer/ExitButton" to="." method="_on_exit_button_pressed"]

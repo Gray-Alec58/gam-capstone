@@ -9,6 +9,15 @@
 [ext_resource type="Texture2D" uid="uid://e158mk1dsqjb" path="res://Art/UI_Exports/Map/BackArrowClick.png" id="7_w2b8q"]
 [ext_resource type="Texture2D" uid="uid://qjlwaujtrhww" path="res://Art/UI_Exports/Map/BackArrowHover.png" id="8_cv880"]
 [ext_resource type="Texture2D" uid="uid://lfbg1qvtjbxx" path="res://Art/fence/fence.png" id="9_w2b8q"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="10_ra2qy"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="11_3jfk2"]
+[ext_resource type="AudioStream" uid="uid://h72gw6flwvd2" path="res://Audio/Sound effects/Click three.mp3" id="12_7iwfg"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jqrle"]
+streams_count = 3
+stream_0/stream = ExtResource("10_ra2qy")
+stream_1/stream = ExtResource("11_3jfk2")
+stream_2/stream = ExtResource("12_7iwfg")
 
 [node name="Map_Scene" type="Node2D" unique_id=1997719588]
 
@@ -56,6 +65,10 @@ texture_hover = ExtResource("8_cv880")
 position = Vector2(756, 884)
 scale = Vector2(0.32447913, 0.26111114)
 texture = ExtResource("9_w2b8q")
+
+[node name="Clicksound" type="AudioStreamPlayer" parent="." unique_id=1427910020]
+stream = SubResource("AudioStreamRandomizer_jqrle")
+max_polyphony = 4
 
 [connection signal="pressed" from="MapBG/StarterPlotTextB" to="MapBG" method="_on_starter_plot_text_b_pressed"]
 [connection signal="pressed" from="MapBG/BackArrowTextB" to="MapBG" method="_on_back_arrow_text_b_pressed"]

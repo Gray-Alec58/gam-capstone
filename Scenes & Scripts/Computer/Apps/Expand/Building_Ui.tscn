@@ -19,6 +19,15 @@
 [ext_resource type="Texture2D" uid="uid://cmad28aext0y1" path="res://Art/UI_Exports/Map/BackArrowNorm.png" id="17_heh1c"]
 [ext_resource type="Texture2D" uid="uid://e158mk1dsqjb" path="res://Art/UI_Exports/Map/BackArrowClick.png" id="18_8dexl"]
 [ext_resource type="Texture2D" uid="uid://qjlwaujtrhww" path="res://Art/UI_Exports/Map/BackArrowHover.png" id="19_45o2q"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="20_8gk5l"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="21_v6d1i"]
+[ext_resource type="AudioStream" uid="uid://h72gw6flwvd2" path="res://Audio/Sound effects/Click three.mp3" id="22_l70c5"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3mfxd"]
+streams_count = 3
+stream_0/stream = ExtResource("20_8gk5l")
+stream_1/stream = ExtResource("21_v6d1i")
+stream_2/stream = ExtResource("22_l70c5")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2kmgm"]
 texture = ExtResource("4_a8akv")
@@ -92,6 +101,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Clicksound" type="AudioStreamPlayer" parent="." unique_id=1580324218]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_3mfxd")
+max_polyphony = 4
 
 [node name="Background" type="Sprite2D" parent="." unique_id=450052982]
 z_index = -1

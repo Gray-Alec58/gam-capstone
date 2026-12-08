@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://drhpo4a0fogej" path="res://Art/UI_Exports/AppWindowButtons/XButton.png" id="7_sjgey"]
 [ext_resource type="Texture2D" uid="uid://be4meaxwbbb0e" path="res://Art/UI_Exports/AppWindowButtons/XClick.png" id="8_34r3x"]
 [ext_resource type="Texture2D" uid="uid://dg7doiujpbm64" path="res://Art/UI_Exports/AppWindowButtons/XHover.png" id="9_cnac3"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="10_erkla"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="11_lbx6f"]
+[ext_resource type="AudioStream" uid="uid://h72gw6flwvd2" path="res://Audio/Sound effects/Click three.mp3" id="12_xia2x"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fmcob"]
 texture = ExtResource("7_sjgey")
@@ -18,6 +21,12 @@ texture = ExtResource("8_34r3x")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lbx6f"]
 texture = ExtResource("9_cnac3")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cbqb0"]
+streams_count = 3
+stream_0/stream = ExtResource("10_erkla")
+stream_1/stream = ExtResource("11_lbx6f")
+stream_2/stream = ExtResource("12_xia2x")
 
 [node name="Research Window 1" type="Control" unique_id=1040437686]
 custom_minimum_size = Vector2(1500, 800)
@@ -211,6 +220,10 @@ size_flags_vertical = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_fmcob")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_erkla")
 theme_override_styles/hover = SubResource("StyleBoxTexture_lbx6f")
+
+[node name="Clicksound" type="AudioStreamPlayer" parent="." unique_id=1087676139]
+stream = SubResource("AudioStreamRandomizer_cbqb0")
+max_polyphony = 4
 
 [connection signal="pressed" from="ResearchWindow1/WindowBackground/ScreenContainer/ButtonContainer/TopButtonContainer/FarmAnimalTextB" to="." method="_on_farm_animal_text_b_pressed"]
 [connection signal="pressed" from="ResearchWindow1/WindowBackground/ExitWindowButton" to="." method="_on_exit_window_button_pressed"]

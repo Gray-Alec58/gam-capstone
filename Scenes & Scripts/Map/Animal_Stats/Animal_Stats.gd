@@ -3,6 +3,8 @@ extends Sprite2D
 
 #Go back to Map scene
 func _on_back_text_button_pressed() -> void:
+	Clicksound.play()
+	await get_tree().create_timer(2.5).timeout
 	GlobalScript.go_back()
 
 #When enclosure is built in build scene updates also in animal Stat scene
@@ -36,8 +38,10 @@ var enclosure_chickens = []
 @onready var inventory_panel = $SceneContainer/AnimalInvPatch
 @onready var chicken_grid = %ChickenContainer
 @onready var scene_container = %SceneContainer
+@onready var Clicksound = $Clicksound
 
 func _on_small_enclosure_1_pressed() -> void:
+	Clicksound.play()
 	var enclosure_id = "SmallEnclosure1"
 	if GlobalScript.enclosure_animal_type[enclosure_id] != "" and GlobalScript.enclosure_animal_type[enclosure_id] != "Chicken":
 		print("This enclosure is chickens only")
@@ -73,6 +77,7 @@ func _on_small_enclosure_1_pressed() -> void:
 
 
 func _on_small_enclosure_2_pressed() -> void:
+	Clicksound.play()
 	var enclosure_id = "SmallEnclosure2"
 	if GlobalScript.enclosure_animal_type[enclosure_id] != "" and GlobalScript.enclosure_animal_type[enclosure_id] != "Chicken":
 		print("This enclosure is chickens only")
@@ -107,6 +112,7 @@ func _on_small_enclosure_2_pressed() -> void:
 
 
 func _on_small_enclosure_3_pressed() -> void:
+	Clicksound.play()
 	var enclosure_id = "SmallEnclosure3"
 	if GlobalScript.enclosure_animal_type[enclosure_id] != "" and GlobalScript.enclosure_animal_type[enclosure_id] != "Chicken":
 		print("This enclosure is chickens only")
@@ -141,6 +147,7 @@ func _on_small_enclosure_3_pressed() -> void:
 
 
 func _on_small_enclosure_4_pressed() -> void:
+	Clicksound.play()
 	var enclosure_id = "SmallEnclosure4"
 	if GlobalScript.enclosure_animal_type[enclosure_id] != "" and GlobalScript.enclosure_animal_type[enclosure_id] != "Chicken":
 		print("This enclosure is chickens only")

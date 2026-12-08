@@ -1,5 +1,6 @@
 extends AnimatedSprite2D
 
+@onready var Pigsounds = $"Pig Sounds"
 var speed = 200
 
 # Called when the node enters the scene tree for the first time.
@@ -17,3 +18,6 @@ func _process(delta):
 	if position.x < 100:#facing right
 		%PigSprite.flip_h = false
 		speed = -speed
+
+func _on_visibility_changed() -> void:
+	Pigsounds.play()

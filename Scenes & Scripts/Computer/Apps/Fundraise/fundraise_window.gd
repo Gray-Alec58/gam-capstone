@@ -1,6 +1,11 @@
 extends MarginContainer
 
+@onready var Clicksound = %Clicksound
+@onready var Record = $NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/StartStreamButton/Record
+
 func _on_exit_window_button_pressed() -> void:
+	Clicksound.play()
+	await get_tree().create_timer(2.5).timeout
 	GlobalComputerScript.close_window()
 
 
@@ -18,6 +23,7 @@ func _on_start_stream_button_pressed() -> void:
 	if GlobalScript.have_enclosure == true:
 		MoneyNumbers.stream_start = true
 		%StartStreamButton.hide()
+		Clicksound.play()
 		%LiveStreamWindow.texture = load("uid://bxdmufjm8k6lj") #changes background of live stream window to lowest tier of enclosure
 		#upgrades based on the highest upgrade of enclosure 
 		GlobalScript.chicken_visible.connect(chicken_sprite_visible)
@@ -32,3 +38,7 @@ func start_livestream() -> void:
 	if %ChickenSprite.visible:
 		MoneyNumbers.start_timer()
 		#print("Timer starts in Fundraise")
+
+
+func _on_ad_button_pressed() -> void:
+	Clicksound.play()

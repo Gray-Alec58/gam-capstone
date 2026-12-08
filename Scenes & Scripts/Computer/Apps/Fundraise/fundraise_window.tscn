@@ -9,11 +9,21 @@
 [ext_resource type="Script" uid="uid://cagvx8iib8eh1" path="res://Scenes & Scripts/Computer/Apps/Fundraise/pig_sprite.gd" id="7_5dmer"]
 [ext_resource type="Texture2D" uid="uid://doo18tk7u21ht" path="res://Art/Animals/Chicken/ChickenWalk.png" id="8_x0q4g"]
 [ext_resource type="Script" uid="uid://bcjmo6b1x1vao" path="res://Scenes & Scripts/Computer/Apps/Fundraise/chicken_sprite.gd" id="9_7bvi8"]
+[ext_resource type="AudioStream" uid="uid://cn4wrmqr5d474" path="res://Audio/Sound effects/PigSound3.mp3" id="9_g4rmm"]
+[ext_resource type="AudioStream" uid="uid://c4bkc22hb37t6" path="res://Audio/Sound effects/PinkSound1.mp3" id="10_lskfo"]
 [ext_resource type="Texture2D" uid="uid://wtkq5hnftouy" path="res://Art/UI_Exports/FundraiserApp/DonationsUI.png" id="10_yon3o"]
 [ext_resource type="Texture2D" uid="uid://bgesf7ym0e0e0" path="res://Art/UI_Exports/FundraiserApp/ChatUi.png" id="11_lmsrv"]
+[ext_resource type="AudioStream" uid="uid://dvk1r078rmej" path="res://Audio/Sound effects/PinkSound2.mp3" id="11_lx36a"]
 [ext_resource type="Texture2D" uid="uid://drhpo4a0fogej" path="res://Art/UI_Exports/AppWindowButtons/XButton.png" id="12_dh48t"]
 [ext_resource type="Texture2D" uid="uid://be4meaxwbbb0e" path="res://Art/UI_Exports/AppWindowButtons/XClick.png" id="13_223xa"]
+[ext_resource type="AudioStream" uid="uid://dam0qodbf8dv3" path="res://Audio/Sound effects/ChickSound3.mp3" id="14_4u8vm"]
 [ext_resource type="Texture2D" uid="uid://dg7doiujpbm64" path="res://Art/UI_Exports/AppWindowButtons/XHover.png" id="14_x0q4g"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="15_b4067"]
+[ext_resource type="AudioStream" uid="uid://craqtsr5eg6ti" path="res://Audio/Sound effects/ChickSound2.mp3" id="15_n5ifd"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="16_7bvi8"]
+[ext_resource type="AudioStream" uid="uid://jm6w3qusc04u" path="res://Audio/Sound effects/ChickSound1.mp3" id="16_k6uax"]
+[ext_resource type="AudioStream" uid="uid://h72gw6flwvd2" path="res://Audio/Sound effects/Click three.mp3" id="17_yon3o"]
+[ext_resource type="AudioStream" uid="uid://c528hpk3bwdud" path="res://Audio/Sound effects/LiveStreamStartPixabay.mp3" id="18_lmsrv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nr7wr"]
 atlas = ExtResource("5_x0q4g")
@@ -133,6 +143,12 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_sdnnp"]
+streams_count = 3
+stream_0/stream = ExtResource("9_g4rmm")
+stream_1/stream = ExtResource("10_lskfo")
+stream_2/stream = ExtResource("11_lx36a")
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tceoj"]
 atlas = ExtResource("8_x0q4g")
 region = Rect2(0, 0, 1500, 1500)
@@ -183,6 +199,12 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_y3qi3"]
+streams_count = 3
+stream_0/stream = ExtResource("14_4u8vm")
+stream_1/stream = ExtResource("15_n5ifd")
+stream_2/stream = ExtResource("16_k6uax")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g4rmm"]
 texture = ExtResource("10_yon3o")
 texture_margin_left = 15.0
@@ -206,6 +228,12 @@ texture = ExtResource("13_223xa")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b4067"]
 texture = ExtResource("14_x0q4g")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tceoj"]
+streams_count = 3
+stream_0/stream = ExtResource("15_b4067")
+stream_1/stream = ExtResource("16_7bvi8")
+stream_2/stream = ExtResource("17_yon3o")
+
 [node name="Fundraise Window" type="Control" unique_id=641669392]
 custom_minimum_size = Vector2(1500, 800)
 layout_mode = 3
@@ -216,6 +244,10 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="Record" type="AudioStreamPlayer2D" parent="." unique_id=1849162163]
+position = Vector2(-420, -140)
+stream = ExtResource("18_lmsrv")
 
 [node name="FundraiseWindow" type="MarginContainer" parent="." unique_id=757212396]
 unique_name_in_owner = true
@@ -295,6 +327,9 @@ sprite_frames = SubResource("SpriteFrames_tceoj")
 animation = &"idle"
 script = ExtResource("7_5dmer")
 
+[node name="Pig Sounds" type="AudioStreamPlayer2D" parent="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/PigSprite" unique_id=573301018]
+stream = SubResource("AudioStreamRandomizer_sdnnp")
+
 [node name="ChickenSprite" type="AnimatedSprite2D" parent="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow" unique_id=1913325702]
 unique_name_in_owner = true
 visible = false
@@ -302,7 +337,13 @@ position = Vector2(991.00006, 513)
 scale = Vector2(0.08394407, 0.07928051)
 sprite_frames = SubResource("SpriteFrames_02lub")
 animation = &"idle"
+frame_progress = 0.009029635
 script = ExtResource("9_7bvi8")
+
+[node name="ChickSounds" type="AudioStreamPlayer2D" parent="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/ChickenSprite" unique_id=1591685459]
+position = Vector2(-12341.551, -7921.24)
+scale = Vector2(11.912694, 12.6134405)
+stream = SubResource("AudioStreamRandomizer_y3qi3")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="FundraiseWindow/NinePatchRect/MarginContainer" unique_id=23144924]
 layout_mode = 2
@@ -349,5 +390,16 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_nkmtj")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_5dmer")
 theme_override_styles/hover = SubResource("StyleBoxTexture_b4067")
 
+[node name="Clicksound" type="AudioStreamPlayer" parent="." unique_id=175245625]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_tceoj")
+max_polyphony = 4
+
 [connection signal="pressed" from="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/StartStreamButton" to="FundraiseWindow" method="_on_start_stream_button_pressed"]
+[connection signal="animation_looped" from="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/PigSprite" to="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/PigSprite" method="_on_animation_looped"]
+[connection signal="visibility_changed" from="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/PigSprite" to="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/PigSprite" method="_on_visibility_changed"]
+[connection signal="animation_looped" from="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/ChickenSprite" to="FundraiseWindow" method="_on_chicken_sprite_animation_looped"]
+[connection signal="animation_looped" from="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/ChickenSprite" to="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/ChickenSprite" method="_on_animation_looped"]
+[connection signal="visibility_changed" from="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/ChickenSprite" to="FundraiseWindow/NinePatchRect/MarginContainer/LeftStreamContainer/LiveStreamWindow/ChickenSprite" method="_on_visibility_changed"]
+[connection signal="pressed" from="FundraiseWindow/NinePatchRect/MarginContainer/VBoxContainer/ADButton" to="FundraiseWindow" method="_on_ad_button_pressed"]
 [connection signal="pressed" from="FundraiseWindow/NinePatchRect/ExitWindowButton" to="FundraiseWindow" method="_on_exit_window_button_pressed"]

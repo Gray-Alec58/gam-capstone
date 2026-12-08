@@ -17,6 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://drhpo4a0fogej" path="res://Art/UI_Exports/AppWindowButtons/XButton.png" id="11_o4lus"]
 [ext_resource type="Texture2D" uid="uid://be4meaxwbbb0e" path="res://Art/UI_Exports/AppWindowButtons/XClick.png" id="12_eingd"]
 [ext_resource type="Texture2D" uid="uid://dg7doiujpbm64" path="res://Art/UI_Exports/AppWindowButtons/XHover.png" id="13_n5vl2"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="18_gn2j2"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="19_yibif"]
+[ext_resource type="AudioStream" uid="uid://h72gw6flwvd2" path="res://Audio/Sound effects/Click three.mp3" id="20_lhf8x"]
 
 [sub_resource type="FontVariation" id="FontVariation_gn2j2"]
 base_font = ExtResource("5_n5vl2")
@@ -72,6 +75,12 @@ texture = ExtResource("12_eingd")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fl31h"]
 texture = ExtResource("13_n5vl2")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mmkjj"]
+streams_count = 3
+stream_0/stream = ExtResource("18_gn2j2")
+stream_1/stream = ExtResource("19_yibif")
+stream_2/stream = ExtResource("20_lhf8x")
 
 [node name="Rescue Window" type="Control" unique_id=1570214081]
 custom_minimum_size = Vector2(1500, 800)
@@ -402,6 +411,10 @@ size_flags_vertical = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_7kst5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_om37d")
 theme_override_styles/hover = SubResource("StyleBoxTexture_fl31h")
+
+[node name="Clicksound" type="AudioStreamPlayer" parent="RescueWindow" unique_id=496423200]
+stream = SubResource("AudioStreamRandomizer_mmkjj")
+max_polyphony = 4
 
 [connection signal="pressed" from="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer/AdoptButtonContainer/YesButton" to="RescueWindow" method="_on_yes_button_pressed"]
 [connection signal="pressed" from="RescueWindow/WindowBackground/MarginContainer/ResearchAnimalList/RescueAnimalInfo/MarginContainer/AdoptButtonContainer/NoButton" to="RescueWindow" method="_on_no_button_pressed"]

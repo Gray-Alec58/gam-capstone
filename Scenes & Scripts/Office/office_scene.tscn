@@ -10,6 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://dx1om4405l3yp" path="res://Art/catanims/tailsheet.png" id="7_2pxgx"]
 [ext_resource type="PackedScene" uid="uid://k27cmgf60qcn" path="res://Scenes & Scripts/Computer/ComputerTransition.tscn" id="8_k6nbt"]
 [ext_resource type="PackedScene" uid="uid://gdjjrabjh4er" path="res://Scenes & Scripts/Office/menu_button.tscn" id="10_5044v"]
+[ext_resource type="AudioStream" uid="uid://g3rd1clv0j2b" path="res://Audio/Sound effects/Click Two.mp3" id="11_ti0nf"]
+[ext_resource type="AudioStream" uid="uid://dj0v6wxx8ays0" path="res://Audio/Sound effects/Click One.mp3" id="12_u32hn"]
+[ext_resource type="AudioStream" uid="uid://h72gw6flwvd2" path="res://Audio/Sound effects/Click three.mp3" id="13_1jdv4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1ofqy"]
 size = Vector2(356.0614, 201.50003)
@@ -52,6 +55,12 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5fshx"]
 size = Vector2(1917.5413, 1077.9966)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bl8gt"]
+streams_count = 3
+stream_0/stream = ExtResource("11_ti0nf")
+stream_1/stream = ExtResource("12_u32hn")
+stream_2/stream = ExtResource("13_1jdv4")
 
 [node name="OfficeScene" type="Node2D" unique_id=1301874127]
 script = ExtResource("1_kjj4x")
@@ -141,6 +150,10 @@ offset_left = 671.0
 offset_top = 314.0
 offset_right = 671.0
 offset_bottom = 314.0
+
+[node name="Clicksound" type="AudioStreamPlayer" parent="." unique_id=161611717]
+stream = SubResource("AudioStreamRandomizer_bl8gt")
+max_polyphony = 4
 
 [connection signal="input_event" from="Computer" to="Computer" method="_on_input_event"]
 [connection signal="input_event" from="MapExit/MapExitArea2D" to="MapExit/MapExitArea2D" method="_on_input_event"]

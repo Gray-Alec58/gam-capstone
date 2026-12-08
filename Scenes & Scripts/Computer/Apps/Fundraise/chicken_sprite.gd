@@ -1,4 +1,5 @@
 extends AnimatedSprite2D
+@onready var ChickSounds = $ChickSounds
 
 var speed = 200
 
@@ -18,3 +19,6 @@ func _process(delta):
 	if position.x < 100: #facing left
 		%ChickenSprite.flip_h = true
 		speed = -speed
+
+func _on_visibility_changed() -> void:
+	ChickSounds.play()

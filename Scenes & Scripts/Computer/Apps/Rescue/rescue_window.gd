@@ -4,6 +4,7 @@ extends MarginContainer
 @onready var pig_rescue_window: NinePatchRect = %RescueAnimalInfo2
 @onready var confirm_window: NinePatchRect = %ConfirmUI
 @onready var question_label: Label = %QuestionLabel
+@onready var Clicksound = $Clicksound
 
 func _on_exit_window_button_pressed() -> void:
 	GlobalComputerScript.close_window()
@@ -32,12 +33,14 @@ func display_rescue() -> void:
 
 #buttons for rescuing animls
 func _on_yes_button_pressed() -> void:
+	Clicksound.play()
 	confirm_window.visible = true
 func _on_no_button_pressed() -> void:
 	confirm_window.visible = true
 	question_label.text = "Too bad. Purchase Animal?"
 #needs to be adjusted based on what animal is being bought
 func _on_buy_button_pressed() -> void:
+	Clicksound.play()
 	confirm_window.visible = false
 	GlobalScript.gold_decrease(5) #chicken = 5, pig = 10
 	GlobalScript.get_total_chicken()
@@ -46,4 +49,5 @@ func _on_buy_button_pressed() -> void:
 	queue_free()
 	get_tree().change_scene_to_file("uid://dqx3xidf862li")
 func _on_no_buy_button_pressed() -> void:
+	Clicksound.play()
 	confirm_window.visible = false
