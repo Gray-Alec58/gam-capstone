@@ -10,7 +10,7 @@ func _on_starter_plot_text_b_pressed() -> void:
 	var previous_path = GlobalScript.get_previous_scene_path()
 	match previous_path:
 		office_scene:
-			Clicksound.play()
+			#Clicksound.play()
 			GlobalScript.open_scene(animal_stats)
 		computer_background:
 			GlobalScript.open_scene(building_ui)
